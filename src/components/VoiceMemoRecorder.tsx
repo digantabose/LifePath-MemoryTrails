@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { sanitizeMediaUrl } from '../utils/urlSafety';
 
 interface VoiceMemoRecorderProps {
   audioTitle: string;
@@ -97,6 +98,9 @@ export const VoiceMemoRecorder: React.FC<VoiceMemoRecorderProps> = ({
   };
 
   const handleClear = () => {
+    if (audioUrl && audioUrl.startsWith('blob:')) {
+      URL.revokeObjectURL(audioUrl);
+    }
     onChange({ audioUrl: '', audioDuration: '0:00' });
     setElapsed(0);
     onShowToast('Removed voice recording');
@@ -141,9 +145,9 @@ export const VoiceMemoRecorder: React.FC<VoiceMemoRecorderProps> = ({
       )}
 
       {/* Playback if recorded */}
-      {!isRecording && audioUrl && (
+      {!isRecording && sanitizeMediaUrl(audioUrl, true) && (
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-white rounded-xl p-2.5 border border-slate-200/80">
-          <audio controls src={audioUrl} className="w-full h-9" />
+          <audio controls src={sanitizeMediaUrl(audioUrl, true)} className="w-full h-9" />
           <button
             type="button"
             onClick={handleClear}

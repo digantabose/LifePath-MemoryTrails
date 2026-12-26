@@ -26,6 +26,13 @@ import {
   POPULAR_PLACES,
   searchLocationsLive,
 } from '../utils/geocoding';
+import { isValidHttpsUrl } from '../utils/urlSafety';
+
+const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif']);
+const ALLOWED_VIDEO_TYPES = new Set(['video/mp4', 'video/webm', 'video/quicktime']);
+const MAX_IMAGE_BYTES = 25 * 1024 * 1024;
+const MAX_VIDEO_BYTES = 100 * 1024 * 1024;
+const MAX_MEDIA_ITEMS = 20;
 
 interface AddChapterScreenProps {
   existingCount: number;
@@ -237,11 +244,25 @@ export const AddChapterScreen: React.FC<AddChapterScreenProps> = ({
     if (!fileList || fileList.length === 0) return;
     const files = Array.from(fileList);
     let addedCount = 0;
+    let skippedCount = 0;
+    const remainingSlots = Math.max(0, MAX_MEDIA_ITEMS - photos.length);
 
     for (const file of files) {
-      const isVideo = file.type.startsWith('video/');
-      const isImage = file.type.startsWith('image/');
-      if (!isVideo && !isImage) continue;
+      if (addedCount >= remainingSlots) {
+        skippedCount += 1;
+        continue;
+      }
+      const isVideo = ALLOWED_VIDEO_TYPES.has(file.type);
+      const isImage = ALLOWED_IMAGE_TYPES.has(file.type);
+      if (!isVideo && !isImage) {
+        skippedCount += 1;
+        continue;
+      }
+      const maxBytes = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
+      if (file.size > maxBytes) {
+        skippedCount += 1;
+        continue;
+      }
 
       const objectUrl = URL.createObjectURL(file);
       const baseCaption = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 48);
@@ -259,16 +280,24 @@ export const AddChapterScreen: React.FC<AddChapterScreenProps> = ({
     }
 
     if (addedCount > 0) {
-      onShowToast(`Added ${addedCount} ${addedCount === 1 ? 'file' : 'files'} to this chapter`);
+      onShowToast(
+        skippedCount > 0
+          ? `Added ${addedCount} ${addedCount === 1 ? 'file' : 'files'} (${skippedCount} skipped for type, size, or limit)`
+          : `Added ${addedCount} ${addedCount === 1 ? 'file' : 'files'} to this chapter`,
+      );
     } else {
-      onShowToast('Please choose image or video files.');
+      onShowToast('Choose JPG, PNG, WebP, GIF, MP4, WebM, or MOV files within size limits.');
     }
   };
 
   const handleAddMediaUrl = () => {
     const raw = mediaUrlInput.trim();
-    if (!raw || !raw.startsWith('https://')) {
+    if (!isValidHttpsUrl(raw)) {
       onShowToast('Enter a valid https:// image or video URL.');
+      return;
+    }
+    if (photos.length >= MAX_MEDIA_ITEMS) {
+      onShowToast(`Maximum ${MAX_MEDIA_ITEMS} media items per chapter.`);
       return;
     }
     const isVideo = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(raw);

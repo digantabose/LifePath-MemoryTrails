@@ -17,8 +17,10 @@ export const LocationMapPreview: React.FC<LocationMapPreviewProps> = ({
 }) => {
   const [zoomSpan, setZoomSpan] = useState<number>(0.18);
 
-  const clampedLat = Math.max(-85, Math.min(85, lat));
-  const clampedLon = Math.max(-180, Math.min(180, lon));
+  const safeLat = Number.isFinite(lat) ? lat : 40.6281;
+  const safeLon = Number.isFinite(lon) ? lon : 14.485;
+  const clampedLat = Math.max(-85, Math.min(85, safeLat));
+  const clampedLon = Math.max(-180, Math.min(180, safeLon));
 
   const minLon = (clampedLon - zoomSpan * 1.4).toFixed(5);
   const maxLon = (clampedLon + zoomSpan * 1.4).toFixed(5);
@@ -37,6 +39,7 @@ export const LocationMapPreview: React.FC<LocationMapPreviewProps> = ({
         title={`Map preview for ${label}`}
         src={osmUrl}
         loading="lazy"
+        sandbox="allow-scripts allow-same-origin"
         className="w-full flex-1 min-h-[260px] border-0"
         referrerPolicy="no-referrer"
       />

@@ -15,6 +15,7 @@ import {
 } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../firebase';
 import { GuestWish, LifeChapter, SyncQueueItem, UserProfile } from '../types';
+import { sanitizeHttpsUrl, sanitizeSlug } from '../utils/urlSafety';
 
 export interface SharedTrailRecord {
   id: string;
@@ -60,8 +61,7 @@ export async function fetchUserProfile(uid: string): Promise<UserProfile | null>
 export async function createUserProfile(profile: UserProfile): Promise<void> {
   const path = `users/${profile.uid}`;
   try {
-    const safeAvatar =
-      profile.avatarUrl && profile.avatarUrl.startsWith('https://') ? profile.avatarUrl : '';
+    const safeAvatar = sanitizeHttpsUrl(profile.avatarUrl);
     await setDoc(doc(db, 'users', profile.uid), {
       uid: profile.uid,
       displayName: profile.displayName.slice(0, 80),
@@ -110,7 +110,7 @@ export async function updateUserProfileFields(
     if (patch.handle !== undefined) payload.handle = patch.handle.slice(0, 40);
     if (patch.bio !== undefined) payload.bio = patch.bio.slice(0, 280);
     if (patch.avatarUrl !== undefined) {
-      payload.avatarUrl = patch.avatarUrl.startsWith('https://') ? patch.avatarUrl : '';
+      payload.avatarUrl = sanitizeHttpsUrl(patch.avatarUrl);
     }
     if (patch.tierLabel !== undefined) payload.tierLabel = patch.tierLabel.slice(0, 60);
     if (patch.autoSync !== undefined) payload.autoSync = Boolean(patch.autoSync);
@@ -191,11 +191,12 @@ const VALID_CURRENCIES = new Set(['USD', 'EUR', 'GBP', 'JPY', 'INR', 'BDT', 'CAD
 
 function buildSanitizedChapterPayload(chapter: LifeChapter) {
   const cleanPhotos = chapter.photos
-    .filter((p) => p.url && p.url.startsWith('https://'))
+    .map((p) => ({ p, safeUrl: sanitizeHttpsUrl(p.url) }))
+    .filter((entry) => Boolean(entry.safeUrl))
     .slice(0, 20)
-    .map((p) => ({
+    .map(({ p, safeUrl }) => ({
       id: p.id,
-      url: p.url,
+      url: safeUrl,
       caption: p.caption.slice(0, 80),
       ...(p.mediaType ? { mediaType: p.mediaType } : {}),
       ...(p.time ? { time: p.time } : {}),
@@ -203,19 +204,20 @@ function buildSanitizedChapterPayload(chapter: LifeChapter) {
       ...(p.tag ? { tag: p.tag } : {}),
     }));
 
-  const cleanAudioUrl =
-    chapter.audioUrl && chapter.audioUrl.startsWith('https://')
-      ? chapter.audioUrl.slice(0, 1000)
-      : undefined;
+  const safeAudio = sanitizeHttpsUrl(chapter.audioUrl);
+  const cleanAudioUrl = safeAudio ? safeAudio : undefined;
 
   const cleanTravelers = Array.isArray(chapter.travelers)
-    ? chapter.travelers.slice(0, 20).map((t) => ({
-        id: String(t.id).slice(0, 64),
-        name: String(t.name).slice(0, 80),
-        initials: String(t.initials).slice(0, 4),
-        ...(t.avatarUrl && t.avatarUrl.startsWith('https://') ? { avatarUrl: t.avatarUrl.slice(0, 1000) } : {}),
-        status: t.status === 'invited' ? 'invited' : 'member',
-      }))
+    ? chapter.travelers.slice(0, 20).map((t) => {
+        const safeAvatar = sanitizeHttpsUrl(t.avatarUrl);
+        return {
+          id: String(t.id).slice(0, 64),
+          name: String(t.name).slice(0, 80),
+          initials: String(t.initials).slice(0, 4),
+          ...(safeAvatar ? { avatarUrl: safeAvatar } : {}),
+          status: t.status === 'invited' ? 'invited' : 'member',
+        };
+      })
     : undefined;
 
   const cleanRouteLegs = Array.isArray(chapter.routeLegs)
@@ -321,10 +323,17 @@ export async function updateChapterFields(
 ): Promise<void> {
   const path = `chapters/${chapterId}`;
   try {
-    await updateDoc(doc(db, 'chapters', chapterId), {
-      ...patch,
-      updatedAt: serverTimestamp(),
-    });
+    const payload: Record<string, unknown> = { updatedAt: serverTimestamp() };
+    if (patch.isFavorite !== undefined) payload.isFavorite = Boolean(patch.isFavorite);
+    if (patch.isPublic !== undefined) payload.isPublic = Boolean(patch.isPublic);
+    if (patch.moodTags !== undefined) {
+      payload.moodTags = patch.moodTags.slice(0, 12).map((t) => String(t).slice(0, 40));
+    }
+    if (patch.summary !== undefined) payload.summary = String(patch.summary).slice(0, 600);
+    if (patch.journalBody !== undefined) {
+      payload.journalBody = String(patch.journalBody).slice(0, 1200);
+    }
+    await updateDoc(doc(db, 'chapters', chapterId), payload);
   } catch (err) {
     handleFirestoreError(err, OperationType.UPDATE, path);
   }
@@ -407,10 +416,19 @@ export async function updateSharedTrailSettings(
 ): Promise<void> {
   const path = `sharedTrails/${trailId}`;
   try {
-    await updateDoc(doc(db, 'sharedTrails', trailId), {
-      ...patch,
-      updatedAt: serverTimestamp(),
-    });
+    const payload: Record<string, unknown> = { updatedAt: serverTimestamp() };
+    if (patch.isPublicViewerEnabled !== undefined) {
+      payload.isPublicViewerEnabled = Boolean(patch.isPublicViewerEnabled);
+    }
+    if (patch.allowGuestWishes !== undefined) {
+      payload.allowGuestWishes = Boolean(patch.allowGuestWishes);
+    }
+    if (patch.allowDownloads !== undefined) {
+      payload.allowDownloads = Boolean(patch.allowDownloads);
+    }
+    if (patch.title !== undefined) payload.title = String(patch.title).slice(0, 120);
+    if (patch.slug !== undefined) payload.slug = sanitizeSlug(patch.slug);
+    await updateDoc(doc(db, 'sharedTrails', trailId), payload);
   } catch (err) {
     handleFirestoreError(err, OperationType.UPDATE, path);
   }

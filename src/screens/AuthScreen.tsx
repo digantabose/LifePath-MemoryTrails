@@ -155,17 +155,18 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
           <div className="flex items-center gap-3 text-[11px] font-bold text-slate-400">
             <span className="flex-1 h-px bg-slate-200" />
-            OR PREVIEW FORM
+            PREVIEW ONLY · USE GOOGLE ABOVE
             <span className="flex-1 h-px bg-slate-200" />
           </div>
 
-          <form onSubmit={handleFormSubmit} className="space-y-3">
+          <form onSubmit={handleFormSubmit} autoComplete="off" className="space-y-3">
             {mode === 'sign-up' && (
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Full name"
+                autoComplete="off"
                 className="w-full px-4 py-2.5 rounded-2xl bg-[#fbf8ff] border border-slate-200 text-sm text-[#161a32] focus:outline-none focus:ring-2 focus:ring-[#ae2f34]/25"
               />
             )}
@@ -175,6 +176,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email address"
+              autoComplete="off"
               className="w-full px-4 py-2.5 rounded-2xl bg-[#fbf8ff] border border-slate-200 text-sm text-[#161a32] focus:outline-none focus:ring-2 focus:ring-[#ae2f34]/25"
             />
 
@@ -184,6 +186,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Password"
+                autoComplete="off"
                 className="w-full px-4 py-2.5 pr-11 rounded-2xl bg-[#fbf8ff] border border-slate-200 text-sm text-[#161a32] focus:outline-none focus:ring-2 focus:ring-[#ae2f34]/25"
               />
               <button

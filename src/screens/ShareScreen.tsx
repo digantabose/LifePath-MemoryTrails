@@ -3,6 +3,7 @@ import { AppScreen, CoTraveler } from '../types';
 import { STITCH_ASSETS } from '../data/assets';
 import { SafeImage } from '../components/SafeImage';
 import { QrCodeView } from '../components/QrCodeView';
+import { sanitizeSlug } from '../utils/urlSafety';
 
 interface ShareScreenProps {
   slug: string;
@@ -42,7 +43,8 @@ export const ShareScreen: React.FC<ShareScreenProps> = ({
     'Wish you were here! Follow every stop, polaroid, and voice note along our journey.',
   );
 
-  const shareUrl = `lifepath.app/trail/${slug}`;
+  const safeSlug = sanitizeSlug(slug);
+  const shareUrl = `lifepath.app/trail/${safeSlug}`;
   const fullShareUrl = `https://${shareUrl}`;
   const shareMessage = `Explore "${title}" on LifePath MemoryTrails: ${fullShareUrl}`;
 
@@ -60,7 +62,7 @@ export const ShareScreen: React.FC<ShareScreenProps> = ({
     }
     const a = document.createElement('a');
     a.href = qrDataUrl;
-    a.download = `${slug}-qr.png`;
+    a.download = `${safeSlug}-qr.png`;
     a.click();
     onShowToast('Downloaded scannable QR PNG');
   };

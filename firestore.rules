@@ -124,7 +124,7 @@ service cloud.firestore {
       return data.keys().hasAll(['ownerId', 'slug', 'title', 'isPublicViewerEnabled', 'allowGuestWishes', 'allowDownloads', 'likesCount', 'wishesCount', 'createdAt', 'updatedAt'])
         && data.keys().hasOnly(['ownerId', 'slug', 'title', 'dateRange', 'isPublicViewerEnabled', 'allowGuestWishes', 'allowDownloads', 'likesCount', 'wishesCount', 'createdAt', 'updatedAt'])
         && isValidId(data.ownerId)
-        && isStrLen(data.slug, 1, 80)
+        && isStrLen(data.slug, 1, 80) && data.slug.matches('^[a-zA-Z0-9_-]+$')
         && isStrLen(data.title, 1, 120)
         && isOptStrLen(data, 'dateRange', 64)
         && data.isPublicViewerEnabled is bool
@@ -173,6 +173,7 @@ service cloud.firestore {
         && isValidId(userId)
         && isValidUserProfile(incoming())
         && incoming().uid == request.auth.uid
+        && (!('email' in request.auth.token) || incoming().email == request.auth.token.email)
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isVerifiedOwner(userId)

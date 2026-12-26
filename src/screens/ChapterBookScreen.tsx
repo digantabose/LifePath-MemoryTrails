@@ -3,6 +3,7 @@ import { AppScreen, LifeChapter } from '../types';
 import { MediaPreview } from '../components/MediaPreview';
 import { ConfirmModal } from '../components/ConfirmModal';
 import { RouteAndBudgetSection } from '../components/RouteAndBudgetSection';
+import { sanitizeMediaUrl } from '../utils/urlSafety';
 
 interface ChapterBookScreenProps {
   chapters: LifeChapter[];
@@ -302,9 +303,9 @@ export const ChapterBookScreen: React.FC<ChapterBookScreenProps> = ({
             <p className="text-xs italic font-serif text-[#574140]">“{chapter.audioTranscript}”</p>
           </div>
 
-          {chapter.audioUrl ? (
+          {sanitizeMediaUrl(chapter.audioUrl, true) ? (
             <div className="rounded-2xl bg-[#efeef9] p-3">
-              <audio controls src={chapter.audioUrl} className="w-full h-10" />
+              <audio controls src={sanitizeMediaUrl(chapter.audioUrl, true)} className="w-full h-10" />
             </div>
           ) : (
             <div className="rounded-2xl bg-[#efeef9] p-4 flex items-center gap-3">

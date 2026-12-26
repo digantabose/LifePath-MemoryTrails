@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { sanitizeMediaUrl } from '../utils/urlSafety';
 
 interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   fallbackLabel?: string;
@@ -14,8 +15,9 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   ...rest
 }) => {
   const [failed, setFailed] = useState(false);
+  const safeSrc = sanitizeMediaUrl(src, true);
 
-  if (!src || failed) {
+  if (!safeSrc || failed) {
     return (
       <div
         className={`flex flex-col items-center justify-center bg-gradient-to-br from-primary-fixed/70 via-secondary-fixed/60 to-surface-container-high text-on-surface-variant p-3 text-center select-none ${className}`}
@@ -36,7 +38,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
 
   return (
     <img
-      src={src}
+      src={safeSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
