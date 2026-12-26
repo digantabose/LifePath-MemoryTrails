@@ -1,0 +1,519 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-high": "#e5e6ff", "on-surface-variant": "#584140", "on-primary-fixed-variant": "#8c1520", "on-secondary": "#ffffff", "primary-fixed": "#ffdad8", "surface-container": "#ececff", "on-secondary-container": "#6a4000", "on-error-container": "#93000a", "inverse-on-surface": "#f0efff", "on-secondary-fixed-variant": "#663d00", "secondary-fixed": "#ffddba", "surface-container-low": "#f4f2ff", "error": "#ba1a1a", "surface-container-lowest": "#ffffff", "surface": "#fbf8ff", "on-primary": "#ffffff", "on-error": "#ffffff", "secondary-container": "#fea52a", "background": "#fbf8ff", "tertiary-fixed-dim": "#a9c7ff", "inverse-primary": "#ffb3b0", "surface-dim": "#d5d8f8", "on-secondary-fixed": "#2b1700", "on-tertiary-container": "#003268", "surface-container-highest": "#dee0ff", "surface-bright": "#fbf8ff", "tertiary-fixed": "#d6e3ff", "on-primary-container": "#6d0010", "outline-variant": "#e0bfbd", "error-container": "#ffdad6", "secondary": "#875200", "outline": "#8c706f", "surface-variant": "#dee0ff", "secondary-fixed-dim": "#ffb865", "primary-container": "#ff6b6b", "on-surface": "#161a32", "on-primary-fixed": "#410006", "tertiary-container": "#589bff", "primary-fixed-dim": "#ffb3b0", "tertiary": "#005db8", "on-tertiary-fixed": "#001b3e", "on-background": "#161a32", "surface-tint": "#ae2f34", "primary": "#ae2f34", "on-tertiary-fixed-variant": "#00468c", "inverse-surface": "#2b2f48", "on-tertiary": "#ffffff" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "margin-tablet": "2rem", "space-lg": "1.5rem", "space-xl": "2.5rem", "gutter-desktop": "1.5rem", "margin": "1rem", "space-xs": "0.25rem", "gutter": "1rem", "space-sm": "0.5rem", "margin-desktop": "3rem", "space-md": "1rem", "gutter-tablet": "1.25rem" }, fontFamily: { "label-md": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "display-hero-mobile": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "display-hero": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"] }, fontSize: { "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.03em", fontWeight: "600" }], "headline-md": ["22px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "display-hero-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "700" }], "body-md": ["15px", { lineHeight: "22px", letterSpacing: "0em", fontWeight: "400" }], "display-hero": ["44px", { lineHeight: "52px", letterSpacing: "-0.03em", fontWeight: "800" }], "headline-sm": ["18px", { lineHeight: "26px", letterSpacing: "0em", fontWeight: "600" }], "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }], "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.02em", fontWeight: "600" }], "body-sm": ["13px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "400" }], "headline-lg-mobile": ["26px", { lineHeight: "34px", letterSpacing: "-0.01em", fontWeight: "700" }], "body-lg": ["17px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "400" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100vh;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0.5rem);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+    body {
+      min-height: max(884px, 100dvh);
+    }
+
+    /* Keyframe Animations for Map Trail, Flight, EQ and Ripple Waves */
+    @keyframes marchDashes {
+      0% {
+        stroke-dashoffset: 48;
+      }
+      100% {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes trailGlowPulse {
+      0%, 100% {
+        opacity: 0.35;
+        stroke-width: 3.5px;
+      }
+      50% {
+        opacity: 0.75;
+        stroke-width: 5.5px;
+      }
+    }
+
+    @keyframes planeFlightBob {
+      0% {
+        transform: translate(-50%, -50%) translateY(0px) rotate(-2deg);
+      }
+      50% {
+        transform: translate(-50%, -50%) translateY(-6px) rotate(4deg);
+      }
+      100% {
+        transform: translate(-50%, -50%) translateY(0px) rotate(-2deg);
+      }
+    }
+
+    @keyframes driftParticle1 {
+      0% {
+        transform: translate(0, 0) scale(0.6);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.9;
+        transform: translate(-8px, -6px) scale(1);
+      }
+      100% {
+        transform: translate(-30px, -24px) scale(0.4);
+        opacity: 0;
+      }
+    }
+
+    @keyframes driftParticle2 {
+      0% {
+        transform: translate(0, 0) scale(0.7);
+        opacity: 0;
+      }
+      30% {
+        opacity: 0.85;
+        transform: translate(-10px, 8px) scale(1);
+      }
+      100% {
+        transform: translate(-36px, 22px) scale(0.3);
+        opacity: 0;
+      }
+    }
+
+    @keyframes driftParticle3 {
+      0% {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 0;
+      }
+      25% {
+        opacity: 0.75;
+        transform: translate(-6px, -12px) scale(1.1);
+      }
+      100% {
+        transform: translate(-28px, -30px) scale(0.2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes radarWave {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.85;
+      }
+      100% {
+        transform: scale(2.4);
+        opacity: 0;
+      }
+    }
+
+    @keyframes eqBarPulse {
+      0%, 100% {
+        height: 6px;
+      }
+      50% {
+        height: 20px;
+      }
+    }
+
+    .animate-dash-trail {
+      stroke-dasharray: 6 6;
+      animation: marchDashes 2.2s linear infinite;
+    }
+
+    .animate-trail-glow {
+      animation: trailGlowPulse 2.8s ease-in-out infinite;
+    }
+
+    .animate-flight-bob {
+      animation: planeFlightBob 3.2s ease-in-out infinite;
+    }
+
+    .animate-drift-1 {
+      animation: driftParticle1 2.8s ease-out infinite;
+    }
+
+    .animate-drift-2 {
+      animation: driftParticle2 3.1s ease-out 0.9s infinite;
+    }
+
+    .animate-drift-3 {
+      animation: driftParticle3 2.5s ease-out 1.7s infinite;
+    }
+
+    .radar-ring {
+      animation: radarWave 2.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    .radar-ring-delayed {
+      animation: radarWave 2.6s cubic-bezier(0.215, 0.61, 0.355, 1) 1.3s infinite;
+    }
+
+    .eq-bar-1 { animation: eqBarPulse 1.1s ease-in-out infinite; }
+    .eq-bar-2 { animation: eqBarPulse 0.85s ease-in-out 0.2s infinite; }
+    .eq-bar-3 { animation: eqBarPulse 1.3s ease-in-out 0.4s infinite; }
+    .eq-bar-4 { animation: eqBarPulse 0.95s ease-in-out 0.15s infinite; }
+    .eq-bar-5 { animation: eqBarPulse 1.15s ease-in-out 0.35s infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-dash-trail,
+      .animate-trail-glow,
+      .animate-flight-bob,
+      .animate-drift-1,
+      .animate-drift-2,
+      .animate-drift-3,
+      .radar-ring,
+      .radar-ring-delayed,
+      .eq-bar-1,
+      .eq-bar-2,
+      .eq-bar-3,
+      .eq-bar-4,
+      .eq-bar-5 {
+        animation: none !important;
+      }
+    }
+  </style></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_4px_20px_-4px_rgba(22,26,50,0.06)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="LifePath Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBkr5YetA98hwL4bOGuBo1AH0qn7tH5pFRl3g-qX3KXEKb4ji0u_3_sMgQBqYb-d2wi5xWKBGsSbWXBCp3o3EeHRxMK53brh4x6Ka04zRkfYbWoidSmsw--RdgM7vpydwU6Q2AV1AW8-ATZyW880jcG6EXOADkT5XQgTqS-XGTYgO8WXk8K1LCHiCV3TFPt5oRtRXVAOIt_aNby2J259wGCrLuCnbb7V3jNJXeT8SUq_dhN" data-stitch-original-src="b9c5d687e8338dbd===../../assets/04ed83d0e67d9704b94da83f5c43000c139813d15be8396f9422302a980d628e.jpg"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">LifePath</span><span class="font-label-sm text-label-sm text-on-surface-variant font-bold leading-tight">Journey Map</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Sound &amp; Filter Mode" class="w-11 h-11 flex items-center justify-center rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container active:scale-95 transition-all"><span class="material-symbols-outlined text-[20px]">tune</span></button><button aria-label="Profile" class="w-11 h-11 p-0.5 flex items-center justify-center rounded-full hover:scale-105 active:scale-95 transition-transform"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrAmezG1txDY37qVZrPjZnzqGX_Ta37ubDYPHfccH7fO9s9BYtYcqR6N8x13exikr8ZWgfrYc0X0B2KVG9kUadDcX0p8mafcf8cl6z1QfnzHFNCUFMDwNieFTD60woW3senFMxZ3Jnjx982xtSF4RZhfsdpYoZHxhLvcbTx9jMVnGmTfUqLpFUA6fKcNkv1ALa5E-mN14LSO5MuGaHG9dqQ1xwqLyAXUTN_ytoICj9GqnIl2" data-stitch-original-src="eab8e99588c67f49===../../assets/eb3c106eed4382ccd93c6cea80c86eb958412a7c0d608f825023be76ccac939f.jpg"></button></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 bg-surface min-h-screen"><div class="flex flex-col w-full relative select-none">
+<!-- Interactive Top Category Filter Chips -->
+<div class="px-margin pt-space-xs pb-space-sm overflow-x-auto flex items-center gap-space-xs no-scrollbar z-20">
+<button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md flex items-center gap-1.5 shadow-[0_4px_14px_-2px_rgba(255,107,107,0.35)] shrink-0 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">travel_explore</span>
+<span>All Memories (14)</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md flex items-center gap-1.5 shadow-sm shrink-0 active:scale-95 transition-transform hover:text-on-surface">
+<span class="text-[14px]">🎒</span>
+<span>Solo Travels</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md flex items-center gap-1.5 shadow-sm shrink-0 active:scale-95 transition-transform hover:text-on-surface">
+<span class="text-[14px]">⭐</span>
+<span>Milestones</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md flex items-center gap-1.5 shadow-sm shrink-0 active:scale-95 transition-transform hover:text-on-surface">
+<span class="text-[14px]">🥂</span>
+<span>With Friends</span>
+</button>
+</div>
+<!-- Map Canvas & Interactive Waypoints Stage -->
+<div class="relative w-full h-[360px] overflow-hidden rounded-b-3xl bg-[#f6f2e9] shadow-[inset_0_-12px_24px_-8px_rgba(22,26,50,0.06)]">
+<!-- Stylized Cartographic SVG Layer (Warm Cream, Sage Terraces, Golden Trails) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" fill="none" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="goldenCoralTrail" x1="0%" x2="100%" y1="100%" y2="0%">
+<stop offset="0%" stop-color="#FFA62B"></stop>
+<stop offset="60%" stop-color="#FF6B6B"></stop>
+<stop offset="100%" stop-color="#AE2F34"></stop>
+</linearGradient>
+<filter height="140%" id="trailGlowFilter" width="140%" x="-20%" y="-20%">
+<feGaussianBlur result="blur" stdDeviation="3"></feGaussianBlur>
+<feMerge>
+<feMergeNode in="blur"></feMergeNode>
+<feMergeNode in="SourceGraphic"></feMergeNode>
+</feMerge>
+</filter>
+</defs>
+<!-- Background subtle paper grid & sea tints -->
+<rect fill="#F4EFE6" height="360" width="400"></rect>
+<path d="M-10 140 C 60 110, 140 180, 210 120 C 270 70, 340 130, 420 90 L 420 370 L -10 370 Z" fill="#EAE5D8" opacity="0.65"></path>
+<path d="M-20 220 C 50 190, 110 260, 190 230 C 260 200, 310 270, 410 240 L 410 370 L -20 370 Z" fill="#E0DDD0" opacity="0.8"></path>
+<!-- Topography Isoline Contours -->
+<path d="M 20 80 Q 70 40 130 70 T 230 60" fill="none" stroke="#DDD6C5" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<path d="M 120 280 Q 180 250 250 280 T 370 260" fill="none" stroke="#DDD6C5" stroke-dasharray="5 5" stroke-width="1.5"></path>
+<!-- Ocean Wave Accents -->
+<path d="M 290 85 C 300 80, 310 80, 320 85" fill="none" stroke="#C3D1E0" stroke-linecap="round" stroke-width="1.8"></path>
+<path d="M 295 92 C 305 87, 315 87, 325 92" fill="none" stroke="#C3D1E0" stroke-linecap="round" stroke-width="1.8"></path>
+<path d="M 50 285 C 60 280, 70 280, 80 285" fill="none" stroke="#C3D1E0" stroke-linecap="round" stroke-width="1.8"></path>
+<!-- Ambient Luminous Golden/Coral Gradient Glow Layer -->
+<path class="animate-trail-glow" d="M 65 240 C 100 130, 120 110, 160 180 C 195 240, 220 100, 255 135 C 290 170, 310 120, 345 80" fill="none" filter="url(#trailGlowFilter)" stroke="url(#goldenCoralTrail)" stroke-linecap="round" stroke-width="4.5"></path>
+<!-- Animated Marching Dashoffset Flight Path & Route Trajectory -->
+<path class="animate-dash-trail" d="M 65 240 C 100 130, 120 110, 160 180 C 195 240, 220 100, 255 135 C 290 170, 310 120, 345 80" fill="none" id="journeyRoute" stroke="#FFA62B" stroke-linecap="round" stroke-width="3.5"></path>
+<!-- Active Highlight Path Section -->
+<path class="animate-dash-trail" d="M 65 240 C 100 130, 120 110, 160 180 C 195 240, 220 100, 255 135" fill="none" opacity="0.65" stroke="#FF6B6B" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<!-- Flying Trail Static / Ambient Micro-Delights -->
+<div class="absolute left-[110px] top-[140px] animate-bounce text-[15px] opacity-90 pointer-events-none drop-shadow-sm">🍷</div>
+<div class="absolute left-[200px] top-[195px] text-[14px] opacity-80 pointer-events-none drop-shadow-sm animate-pulse">🌸</div>
+<div class="absolute left-[305px] top-[135px] text-[14px] opacity-75 pointer-events-none drop-shadow-sm">✨</div>
+<!-- Animated Marker: Flying Paper Airplane with Bobbing Glide & Floating Micro-Particles -->
+<div class="absolute left-[242px] top-[115px] z-20 flex flex-col items-center pointer-events-none transition-all duration-700 animate-flight-bob">
+<!-- Dynamic floating trail particles drifting from plane tail -->
+<span class="absolute -left-3 -top-2 text-[12px] animate-drift-1 pointer-events-none select-none">✨</span>
+<span class="absolute -left-4 top-1 text-[11px] animate-drift-2 pointer-events-none select-none">🌸</span>
+<span class="absolute -left-2 top-3 text-[10px] animate-drift-3 pointer-events-none select-none">☁️</span>
+<div class="w-9 h-9 rounded-full bg-gradient-to-tr from-primary to-primary-container flex items-center justify-center text-on-primary shadow-[0_8px_24px_-2px_rgba(255,107,107,0.65)] ring-2 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-[20px] -rotate-45">flight</span>
+</div>
+<span class="mt-1 px-1.5 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary font-label-sm text-label-sm shadow-sm scale-90 font-bold">In Flight</span>
+</div>
+<!-- Waypoint 1: Tokyo 2018 (Completed) -->
+<div class="absolute left-[65px] top-[240px] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer hover:scale-110 active:scale-95 transition-transform duration-300 z-10" title="Tokyo 2018">
+<div class="relative flex items-center justify-center">
+<span class="absolute w-8 h-8 rounded-full bg-secondary-container/25 radar-ring pointer-events-none"></span>
+<div class="w-7 h-7 rounded-full bg-surface-container-lowest shadow-[0_4px_12px_rgba(22,26,50,0.14)] flex items-center justify-center border-2 border-secondary-container group-hover:ring-4 group-hover:ring-secondary-container/30 transition-all">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+</div>
+</div>
+<div class="mt-1 px-2 py-0.5 rounded-full bg-surface-container-lowest/95 backdrop-blur-md shadow-sm flex items-center gap-1 group-hover:shadow-md transition-shadow">
+<span class="font-label-sm text-label-sm text-on-surface">Tokyo</span>
+<span class="text-on-surface-variant font-label-sm text-[10px]">‘18</span>
+</div>
+</div>
+<!-- Waypoint 2: Barcelona 2020 (Completed) -->
+<div class="absolute left-[160px] top-[180px] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer hover:scale-110 active:scale-95 transition-transform duration-300 z-10" title="Barcelona 2020">
+<div class="relative flex items-center justify-center">
+<span class="absolute w-8 h-8 rounded-full bg-secondary-container/25 radar-ring pointer-events-none" style="animation-delay: 0.7s;"></span>
+<div class="w-7 h-7 rounded-full bg-surface-container-lowest shadow-[0_4px_12px_rgba(22,26,50,0.14)] flex items-center justify-center border-2 border-secondary-container group-hover:ring-4 group-hover:ring-secondary-container/30 transition-all">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+</div>
+</div>
+<div class="mt-1 px-2 py-0.5 rounded-full bg-surface-container-lowest/95 backdrop-blur-md shadow-sm flex items-center gap-1 group-hover:shadow-md transition-shadow">
+<span class="font-label-sm text-label-sm text-on-surface">Barcelona</span>
+<span class="text-on-surface-variant font-label-sm text-[10px]">‘20</span>
+</div>
+</div>
+<!-- Waypoint 3: Kyoto 2022 (ACTIVE FOCUS) -->
+<div class="absolute left-[255px] top-[135px] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-15 cursor-pointer hover:scale-110 active:scale-95 transition-transform duration-300" title="Kyoto 2022">
+<div class="relative flex items-center justify-center">
+<!-- Cascading Multi-Ripple Radar Waves -->
+<span class="absolute w-9 h-9 rounded-full bg-primary-container/40 radar-ring pointer-events-none"></span>
+<span class="absolute w-9 h-9 rounded-full bg-primary/30 radar-ring-delayed pointer-events-none"></span>
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary shadow-[0_8px_24px_-2px_rgba(255,107,107,0.55)] flex items-center justify-center ring-4 ring-surface-container-lowest">
+<span class="text-[16px] animate-pulse">🌸</span>
+</div>
+</div>
+<div class="mt-1 px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm shadow-md flex items-center gap-1 shadow-[0_4px_12px_-2px_rgba(174,47,52,0.4)]">
+<span class="font-bold">Kyoto</span>
+<span class="opacity-90">‘22</span>
+</div>
+</div>
+<!-- Waypoint 4: San Francisco 2024 (Upcoming/Latest) -->
+<div class="absolute left-[345px] top-[80px] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer hover:scale-110 active:scale-95 transition-transform duration-300 z-10" title="San Francisco 2024">
+<div class="relative flex items-center justify-center">
+<span class="absolute w-7 h-7 rounded-full bg-primary-container/20 radar-ring pointer-events-none" style="animation-delay: 1.4s;"></span>
+<div class="w-7 h-7 rounded-full bg-surface-container-lowest shadow-[0_4px_12px_rgba(22,26,50,0.12)] flex items-center justify-center group-hover:ring-4 group-hover:ring-primary/20 transition-all">
+<span class="w-2.5 h-2.5 rounded-full bg-on-surface-variant/40"></span>
+</div>
+</div>
+<div class="mt-1 px-2 py-0.5 rounded-full bg-surface-container-lowest/95 backdrop-blur-md shadow-sm flex items-center gap-1 group-hover:shadow-md transition-shadow">
+<span class="font-label-sm text-label-sm text-on-surface">SF</span>
+<span class="text-on-surface-variant font-label-sm text-[10px]">‘24</span>
+</div>
+</div>
+<!-- Floating Map Compass & Recenter Utility Controls with interactive ripple -->
+<div class="absolute right-3 bottom-3 flex flex-col gap-2 z-10">
+<button aria-label="Re-center on Active Milestone" class="map-ctrl-btn w-10 h-10 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface flex items-center justify-center shadow-md active:scale-90 hover:shadow-lg hover:bg-surface-container-lowest transition-all">
+<span class="material-symbols-outlined text-[20px] text-primary transition-transform duration-300">my_location</span>
+</button>
+<button aria-label="Explore 3D Terrain" class="map-ctrl-btn w-10 h-10 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface flex items-center justify-center shadow-md active:scale-90 hover:shadow-lg hover:bg-surface-container-lowest transition-all">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-300">layers</span>
+</button>
+</div>
+</div>
+<!-- Active Milestone Floating Scrapbook Card -->
+<div class="px-margin -mt-7 z-20 w-full">
+<div class="w-full bg-surface-container-lowest rounded-3xl p-space-md shadow-[0_16px_36px_-6px_rgba(22,26,50,0.1)] flex flex-col gap-3 transition-all">
+<!-- Card Top Meta Bar -->
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2.5 py-0.5 rounded-full bg-[#ffdad8] text-[#8c1520] font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span>🎒</span> Backpacking
+            </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+              2 Weeks
+            </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-1 truncate">
+            🌸 Spring in Kyoto
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary">pin_drop</span>
+            Kyoto, Japan • March 2022
+          </p>
+</div>
+<button aria-label="Bookmark Milestone" class="w-9 h-9 rounded-full bg-surface-container-low text-on-surface flex items-center justify-center shrink-0 active:scale-90 hover:scale-105 transition-all">
+<span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+</button>
+</div>
+<!-- Photo Carousel Strip -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
+<!-- Thumbnail 1 (Lead Photo) -->
+<div class="relative w-36 h-28 shrink-0 rounded-2xl overflow-hidden shadow-sm hover:opacity-95 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="A serene cherry blossom alley beside a narrow Kyoto stone canal, soft pink sakura petals falling in golden hour sunlight, traditional wooden machiya houses in background, warm nostalgic tones, photorealistic travel memory" src="https://lh3.googleusercontent.com/aida/ALJJyrBsLFndB7ZJboEJD7pRMXudk9pFSOhLdfo_Q_fZJJvSdSCcEpz6XFtVvMkOPT0cbxT_qFCMxIO6CsHYE5fGrmLgihDWnDBLi_na5Smz85VAVb6yocS5DpFvpCLmEioPbKSipDg2HHTIS_iE_rkScunCWzKO0fCdOWASBuD-32jhYu4f_TREAIyg3BUDfdibwpf5XAnCrIeozcBZNJZOIjHYXBPk2FiObc3Gf5KV1TeqOL9pPQ" data-stitch-original-src="0793e31467a3613b===../../assets/ee4400310fede55a8c08cf6322cc0182bd1d421c45bc3f6ba16974a4572f1887.jpg">
+<div class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-inverse-surface/75 text-inverse-on-surface font-label-sm text-[10px] flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[11px]">photo_camera</span>
+<span>6 photos</span>
+</div>
+</div>
+<!-- Thumbnail 2 -->
+<div class="w-28 h-28 shrink-0 rounded-2xl overflow-hidden shadow-sm hover:opacity-95 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="Close up of a handcrafted ceramic bowl of vibrant green matcha tea and a delicate red bean wagashi sweet on a tatami mat in Kyoto, warm tranquil lighting, travel journal aesthetic" src="https://lh3.googleusercontent.com/aida/ALJJyrA27-32IEj6YKxrnMqCQNH9NVZUB2cSevrIoN_2cr-5Zlfql55g1Tg1V50oZlqxWC1YKDERpcAjCouDESYgvozN2OafNb377M99Q4ejIXeTXuaRtkc_DU65bMJqJyt4f7Uie-TEfTaKoqddiJ8727HhfRFIMB_03SihF5gkLd-5FXs38WoFT9NoLwh8sXmi7CYU9tv_4evzUNjplYgu9aipzwvF-jd5Tk1tW4RHoniqPaJ-tA" data-stitch-original-src="d437a9332cc341a3===../../assets/0a77de8e2b435af5936bc96f32663a5f0017386e917fc0342d376ea70426c67f.jpg">
+</div>
+<!-- Thumbnail 3 -->
+<div class="w-28 h-28 shrink-0 rounded-2xl overflow-hidden shadow-sm hover:opacity-95 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="Historic stone path in Gion Kyoto lined with glowing warm paper lanterns at dusk, a solitary wooden bridge over clear water, peaceful evening atmosphere" src="https://lh3.googleusercontent.com/aida/ALJJyrAF-9iWTaFWsSg22rAefSuiZl7CQKVjJ9LytUIxxK8QHu6JOqxafVXGpviAD-DPeMW1SYfDGghExqzTSDd3IuC83nCABdde2UJNUKx_DdkeuSSUlR9gEKVGKRZOg5UAUZY6UyuGXV6kJuntiXN_nocqXFcdoqthDL1omM7TaLMFZno3JMwWz4tckdILU9KLB7B62NXEHYAspjlknG9WFiLuog-vlfCem5vf1jA7RQ3wp3DC" data-stitch-original-src="8dc43ac91fa61a89===../../assets/028ece3243ec3f84dd859cfe5e7e32f517c1644f2d422f4af8f4bb7cdd81c474.jpg">
+</div>
+</div>
+<!-- Journal Snippet & Memory Audio Note -->
+<div class="p-2.5 rounded-2xl bg-surface-container-low flex flex-col gap-2">
+<p class="font-body-sm text-body-sm text-on-surface leading-snug line-clamp-2 italic">
+          “First solo trip after graduating. Got lost in the backstreets of Gion and stumbled onto an artisan matcha workshop! 🍵✨”
+        </p>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<button aria-label="Play Voice Memory" class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center active:scale-95 hover:brightness-105 transition-all" id="audioToggleBtn">
+<span class="material-symbols-outlined text-[16px]" id="audioIcon" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+</button>
+<!-- Staggered animated live soundwave EQ bars -->
+<div class="flex items-center gap-0.5 h-6">
+<span class="w-1 rounded-full bg-secondary-container eq-bar-1"></span>
+<span class="w-1 rounded-full bg-secondary-container eq-bar-2"></span>
+<span class="w-1 rounded-full bg-secondary-container eq-bar-3"></span>
+<span class="w-1 rounded-full bg-secondary-container eq-bar-4"></span>
+<span class="w-1 rounded-full bg-secondary-container/60 eq-bar-5"></span>
+<span class="font-label-sm text-[11px] text-on-surface-variant ml-1 font-semibold">0:42 audio</span>
+</div>
+</div>
+<button class="font-label-sm text-label-sm text-primary font-bold flex items-center gap-0.5 active:opacity-75 hover:translate-x-0.5 transition-transform">
+            Read Story
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Floating Journey Playback Controller Widget -->
+<div class="px-margin mt-space-md mb-space-sm w-full z-20">
+<div class="w-full bg-surface-container-lowest/95 backdrop-blur-xl rounded-3xl p-space-md shadow-[0_12px_32px_-4px_rgba(22,26,50,0.12)] flex flex-col gap-3 transition-shadow duration-300" id="playbackCard">
+<!-- Timeline Scrubber Header & Current Milestone -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="flex h-2 w-2 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface font-bold tracking-wide uppercase">Journey Playback</span>
+</div>
+<!-- Speed Setting Badge Button -->
+<button class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-bold flex items-center gap-1 hover:bg-surface-container-high transition-colors active:scale-95" id="speedToggleBtn">
+<span class="material-symbols-outlined text-[13px] text-secondary">speed</span>
+<span id="speedLabel">1x Glide</span>
+</button>
+</div>
+<!-- Scrubber Bar with Tick Labels -->
+<div class="flex flex-col gap-1.5 px-1">
+<div class="relative w-full h-5 flex items-center cursor-pointer select-none group" id="scrubberTrackContainer">
+<!-- Background Bar -->
+<div class="w-full h-1.5 rounded-full bg-surface-container"></div>
+<!-- Progress Active Fill (72% up to Kyoto) -->
+<div class="absolute left-0 top-1/2 -translate-y-1/2 h-1.5 w-[72%] rounded-full bg-gradient-to-r from-secondary-container via-primary-container to-primary transition-all duration-150" id="timelineProgressFill"></div>
+<!-- Milestone Tick Indicators -->
+<div class="absolute left-[0%] top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-secondary-container shadow-sm"></div>
+<div class="absolute left-[33%] top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-secondary-container shadow-sm"></div>
+<div class="absolute left-[72%] top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-primary ring-2 ring-surface-container-lowest shadow-md"></div>
+<div class="absolute left-[100%] top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-surface-container-high"></div>
+<!-- Draggable / Interactive Scrub Thumb -->
+<div class="absolute left-[72%] top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-surface-container-lowest shadow-[0_2px_8px_rgba(22,26,50,0.2)] flex items-center justify-center cursor-grab active:scale-125 hover:scale-110 transition-transform ring-2 ring-primary-container" id="scrubberThumb">
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+</div>
+</div>
+<!-- Tick Labels -->
+<div class="flex justify-between items-center text-on-surface-variant font-label-sm text-[11px] px-0.5">
+<span class="font-semibold text-on-surface">2018</span>
+<span class="font-semibold text-on-surface">2020</span>
+<span class="font-bold text-primary" id="activeYearLabel">2022 Kyoto</span>
+<span>2024 SF</span>
+</div>
+</div>
+<!-- Playback Controls Cluster -->
+<div class="flex items-center justify-between pt-1">
+<button aria-label="Previous Milestone" class="w-10 h-10 rounded-full bg-surface-container-low text-on-surface flex items-center justify-center hover:bg-surface-container active:scale-90 transition-all" id="prevBtn">
+<span class="material-symbols-outlined text-[22px]">skip_previous</span>
+</button>
+<!-- Big Playful Coral Play / Pause Button with energetic glow -->
+<button class="flex-1 max-w-[170px] h-12 mx-2 rounded-full bg-gradient-to-r from-primary to-primary-container text-on-primary flex items-center justify-center gap-2 shadow-[0_8px_20px_-2px_rgba(255,107,107,0.45)] hover:shadow-[0_12px_28px_-2px_rgba(255,107,107,0.6)] active:scale-95 transition-all duration-300 ring-2 ring-transparent hover:ring-primary-fixed" id="playbackMainBtn">
+<span class="material-symbols-outlined text-[24px]" id="playIcon" style="font-variation-settings: &#39;FILL&#39; 1;">pause</span>
+<span class="font-label-lg text-label-lg font-bold" id="playLabel">Reliving...</span>
+</button>
+<button aria-label="Next Milestone" class="w-10 h-10 rounded-full bg-surface-container-low text-on-surface flex items-center justify-center hover:bg-surface-container active:scale-90 transition-all" id="nextBtn">
+<span class="material-symbols-outlined text-[22px]">skip_next</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function initPlaybackInteractions() {
+    const playBtn = document.getElementById('playbackMainBtn');
+    const playIcon = document.getElementById('playIcon');
+    const playLabel = document.getElementById('playLabel');
+    const speedBtn = document.getElementById('speedToggleBtn');
+    const speedLabel = document.getElementById('speedLabel');
+    const scrubberContainer = document.getElementById('scrubberTrackContainer');
+    const scrubberFill = document.getElementById('timelineProgressFill');
+    const scrubberThumb = document.getElementById('scrubberThumb');
+    const mapTrailPath = document.getElementById('journeyRoute');
+    const audioToggle = document.getElementById('audioToggleBtn');
+    const audioIcon = document.getElementById('audioIcon');
+    const mapCtrlBtns = document.querySelectorAll('.map-ctrl-btn');
+    
+    let isPlaying = true;
+    const speeds = ['1x Glide', '2x Swift', 'Smooth 0.5x'];
+    let speedIndex = 0;
+
+    // Toggle Play / Pause with glowing trail feedback
+    if (playBtn) {
+      playBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+          playIcon.textContent = 'pause';
+          playLabel.textContent = 'Reliving...';
+          playBtn.classList.remove('opacity-80', 'from-surface-variant');
+          playBtn.classList.add('shadow-[0_8px_20px_-2px_rgba(255,107,107,0.45)]');
+          if (mapTrailPath) {
+            mapTrailPath.style.animationPlayState = 'running';
+          }
+        } else {
+          playIcon.textContent = 'play_arrow';
+          playLabel.textContent = 'Play Trail';
+          playBtn.classList.add('opacity-85');
+          if (mapTrailPath) {
+            mapTrailPath.style.animationPlayState = 'paused';
+          }
+        }
+      });
+    }
+
+    if (speedBtn) {
+      speedBtn.addEventListener('click', () => {
+        speedIndex = (speedIndex + 1) % speeds.length;
+        speedLabel.textContent = speeds[speedIndex];
+        if (mapTrailPath) {
+          const durations = ['2.2s', '1.1s', '4.4s'];
+          mapTrailPath.style.animationDuration = durations[speedIndex];
+        }
+      });
+    }
+
+    // Interactive scrubber tapping
+    if (scrubberContainer && scrubberFill && scrubberThumb) {
+      scrubberContainer.addEventListener('click', (e) => {
+        const rect = scrubberContainer.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const pct = Math.max(5, Math.min(98, Math.round((clickX / rect.width) * 100)));
+        scrubberFill.style.width = pct + '%';
+        scrubberThumb.style.left = pct + '%';
+        scrubberThumb.classList.add('ring-4', 'ring-primary-container');
+        setTimeout(() => scrubberThumb.classList.remove('ring-4', 'ring-primary-container'), 400);
+      });
+    }
+
+    // Audio Play/Pause simulation
+    if (audioToggle && audioIcon) {
+      let audioPlaying = true;
+      audioToggle.addEventListener('click', () => {
+        audioPlaying = !audioPlaying;
+        audioIcon.textContent = audioPlaying ? 'pause' : 'play_arrow';
+        const eqBars = document.querySelectorAll('[class*="eq-bar-"]');
+        eqBars.forEach(b => {
+          b.style.animationPlayState = audioPlaying ? 'running' : 'paused';
+        });
+      });
+    }
+
+    // Map control button ripple feedback
+    mapCtrlBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (icon) {
+          icon.classList.add('rotate-45', 'text-primary');
+          setTimeout(() => icon.classList.remove('rotate-45'), 350);
+        }
+      });
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe px-margin pointer-events-none" data-active-classes="bg-primary-container text-on-primary font-bold shadow-[0_8px_20px_-2px_rgba(255,107,107,0.35)]"><div class="max-w-md mx-auto mb-2 p-1.5 bg-surface-container-lowest/90 backdrop-blur-2xl rounded-full shadow-[0_16px_40px_-6px_rgba(22,26,50,0.12)] flex items-center justify-between pointer-events-auto"><a aria-current="page" class="flex flex-1 flex-col items-center justify-center h-12 rounded-full transition-all gap-0.5 bg-primary-container text-on-primary font-bold shadow-[0_8px_20px_-2px_rgba(255,107,107,0.35)]" data-path="journey-map" href="#"><span class="material-symbols-outlined text-[22px]">map</span><span class="font-label-sm text-label-sm">Map</span></a><a class="flex flex-1 flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5" data-path="timeline" href="#"><span class="material-symbols-outlined text-[22px]">route</span><span class="font-label-sm text-label-sm">Timeline</span></a><div class="px-1 flex items-center justify-center"><a aria-label="Add Event" class="w-13 h-13 -my-3 flex items-center justify-center rounded-full bg-gradient-to-tr from-primary to-primary-container text-on-primary shadow-[0_12px_28px_-4px_rgba(255,107,107,0.45)] hover:scale-105 active:scale-95 transition-all" data-path="add-event" href="#"><span class="material-symbols-outlined text-[28px]">add_location_alt</span></a></div><a class="flex flex-1 flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5" data-path="reels-and-share" href="#"><span class="material-symbols-outlined text-[22px]">movie_edit</span><span class="font-label-sm text-label-sm">Reels</span></a><a class="flex flex-1 flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5" data-path="memory-vault" href="#"><span class="material-symbols-outlined text-[22px]">photo_library</span><span class="font-label-sm text-label-sm">Vault</span></a></div></nav></body></html>

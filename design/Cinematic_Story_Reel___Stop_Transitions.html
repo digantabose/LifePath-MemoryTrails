@@ -1,0 +1,856 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-high": "#e5e6ff", "on-surface-variant": "#584140", "on-primary-fixed-variant": "#8c1520", "on-secondary": "#ffffff", "primary-fixed": "#ffdad8", "surface-container": "#ececff", "on-secondary-container": "#6a4000", "on-error-container": "#93000a", "inverse-on-surface": "#f0efff", "on-secondary-fixed-variant": "#663d00", "secondary-fixed": "#ffddba", "surface-container-low": "#f4f2ff", "error": "#ba1a1a", "surface-container-lowest": "#ffffff", "surface": "#fbf8ff", "on-primary": "#ffffff", "on-error": "#ffffff", "secondary-container": "#fea52a", "background": "#fbf8ff", "tertiary-fixed-dim": "#a9c7ff", "inverse-primary": "#ffb3b0", "surface-dim": "#d5d8f8", "on-secondary-fixed": "#2b1700", "on-tertiary-container": "#003268", "surface-container-highest": "#dee0ff", "surface-bright": "#fbf8ff", "tertiary-fixed": "#d6e3ff", "on-primary-container": "#6d0010", "outline-variant": "#e0bfbd", "error-container": "#ffdad6", "secondary": "#875200", "outline": "#8c706f", "surface-variant": "#dee0ff", "secondary-fixed-dim": "#ffb865", "primary-container": "#ff6b6b", "on-surface": "#161a32", "on-primary-fixed": "#410006", "tertiary-container": "#589bff", "primary-fixed-dim": "#ffb3b0", "tertiary": "#005db8", "on-tertiary-fixed": "#001b3e", "on-background": "#161a32", "surface-tint": "#ae2f34", "primary": "#ae2f34", "on-tertiary-fixed-variant": "#00468c", "inverse-surface": "#2b2f48", "on-tertiary": "#ffffff" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "margin-tablet": "2rem", "space-lg": "1.5rem", "space-xl": "2.5rem", "gutter-desktop": "1.5rem", "margin": "1rem", "space-xs": "0.25rem", "gutter": "1rem", "space-sm": "0.5rem", "margin-desktop": "3rem", "space-md": "1rem", "gutter-tablet": "1.25rem" }, fontFamily: { "label-md": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "display-hero-mobile": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "display-hero": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"] }, fontSize: { "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.03em", fontWeight: "600" }], "headline-md": ["22px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "display-hero-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "700" }], "body-md": ["15px", { lineHeight: "22px", letterSpacing: "0em", fontWeight: "400" }], "display-hero": ["44px", { lineHeight: "52px", letterSpacing: "-0.03em", fontWeight: "800" }], "headline-sm": ["18px", { lineHeight: "26px", letterSpacing: "0em", fontWeight: "600" }], "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }], "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.02em", fontWeight: "600" }], "body-sm": ["13px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "400" }], "headline-lg-mobile": ["26px", { lineHeight: "34px", letterSpacing: "-0.01em", fontWeight: "700" }], "body-lg": ["17px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "400" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100vh;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0.5rem);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+    body {
+      min-height: max(884px, 100dvh);
+    }
+
+    /* Cinematic Camera Panning Animations */
+    @keyframes cameraPanBird {
+      0% {
+        transform: scale(1.15) translate(0px, 0px) rotate(0deg);
+      }
+      25% {
+        transform: scale(1.28) translate(-18px, -24px) rotate(1.2deg);
+      }
+      50% {
+        transform: scale(1.36) translate(12px, -45px) rotate(-1deg);
+      }
+      75% {
+        transform: scale(1.24) translate(22px, -18px) rotate(0.8deg);
+      }
+      100% {
+        transform: scale(1.15) translate(0px, 0px) rotate(0deg);
+      }
+    }
+
+    @keyframes cameraPanFollow {
+      0% {
+        transform: scale(1.4) translate(-25px, 20px) rotate(-2deg);
+      }
+      50% {
+        transform: scale(1.5) translate(15px, -35px) rotate(1.5deg);
+      }
+      100% {
+        transform: scale(1.4) translate(-25px, 20px) rotate(-2deg);
+      }
+    }
+
+    @keyframes cameraPanOverview {
+      0% {
+        transform: scale(1.04) translate(0px, 0px);
+      }
+      50% {
+        transform: scale(1.08) translate(-5px, -10px);
+      }
+      100% {
+        transform: scale(1.04) translate(0px, 0px);
+      }
+    }
+
+    /* Active Animation Classes */
+    .animate-camera-bird {
+      animation: cameraPanBird 18s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .animate-camera-follow {
+      animation: cameraPanFollow 12s ease-in-out infinite;
+    }
+    .animate-camera-overview {
+      animation: cameraPanOverview 24s ease-in-out infinite;
+    }
+
+    .reel-paused .animate-camera-bird,
+    .reel-paused .animate-camera-follow,
+    .reel-paused .animate-camera-overview {
+      animation-play-state: paused !important;
+    }
+
+    /* Route Dash Stream Animation */
+    @keyframes dashStream {
+      to {
+        stroke-dashoffset: -48;
+      }
+    }
+    .animate-trail {
+      animation: dashStream 2.5s linear infinite;
+    }
+    .reel-paused .animate-trail {
+      animation-play-state: paused !important;
+    }
+
+    /* Milestone Card Floating Animation */
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(-2deg);
+      }
+      50% {
+        transform: translateY(-8px) rotate(-1.2deg);
+      }
+    }
+    .animate-milestone-float {
+      animation: gentleFloat 4.2s ease-in-out infinite;
+    }
+    .reel-paused .animate-milestone-float {
+      animation-play-state: paused !important;
+    }
+
+    /* 3D Flip Card Effect */
+    .perspective-container {
+      perspective: 1200px;
+    }
+    .polaroid-flip-card {
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .polaroid-flip-card.is-flipped {
+      transform: perspective(1000px) rotateY(180deg) scale(0.96) !important;
+    }
+    .flip-face-front,
+    .flip-face-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-face-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Warp Zoom Animation */
+    @keyframes warpZoomEffect {
+      0% {
+        transform: scale(1.15) rotate(0deg);
+        filter: blur(0px) brightness(1);
+      }
+      35% {
+        transform: scale(2.85) rotate(3deg);
+        filter: blur(5px) brightness(1.4);
+      }
+      70% {
+        transform: scale(3.2) rotate(-2deg);
+        filter: blur(6px) brightness(1.5);
+      }
+      100% {
+        transform: scale(1.15) rotate(0deg);
+        filter: blur(0px) brightness(1);
+      }
+    }
+    .animate-warp-zoom {
+      animation: warpZoomEffect 1.1s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    }
+
+    /* Cloud Sweep Fly-through */
+    @keyframes cloudSweep {
+      0% {
+        opacity: 0;
+        transform: scale(1.6) translateX(-60%);
+      }
+      50% {
+        opacity: 0.9;
+        transform: scale(1.2) translateX(0%);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.9) translateX(70%);
+      }
+    }
+    .animate-cloud-sweep {
+      animation: cloudSweep 1.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    /* Filmstrip Slide Transition */
+    @keyframes filmstripSlide {
+      0% {
+        transform: translateY(0);
+        filter: brightness(1) sepia(0);
+      }
+      30% {
+        transform: translateY(-80px);
+        filter: brightness(1.3) sepia(0.35);
+      }
+      70% {
+        transform: translateY(80px);
+        filter: brightness(1.4) sepia(0.4);
+      }
+      100% {
+        transform: translateY(0);
+        filter: brightness(1) sepia(0);
+      }
+    }
+    .animate-filmstrip {
+      animation: filmstripSlide 0.95s cubic-bezier(0.45, 0, 0.15, 1) !important;
+    }
+
+    /* Transition Flash Overlays */
+    @keyframes flashWarp {
+      0% { opacity: 0; }
+      40% { opacity: 0.75; }
+      100% { opacity: 0; }
+    }
+    .animate-flash-overlay {
+      animation: flashWarp 0.8s ease-out forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-camera-bird,
+      .animate-camera-follow,
+      .animate-camera-overview,
+      .animate-trail,
+      .animate-milestone-float,
+      .polaroid-flip-card,
+      .animate-warp-zoom,
+      .animate-cloud-sweep,
+      .animate-filmstrip {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_4px_20px_-4px_rgba(22,26,50,0.06)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="LifePath Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBkr5YetA98hwL4bOGuBo1AH0qn7tH5pFRl3g-qX3KXEKb4ji0u_3_sMgQBqYb-d2wi5xWKBGsSbWXBCp3o3EeHRxMK53brh4x6Ka04zRkfYbWoidSmsw--RdgM7vpydwU6Q2AV1AW8-ATZyW880jcG6EXOADkT5XQgTqS-XGTYgO8WXk8K1LCHiCV3TFPt5oRtRXVAOIt_aNby2J259wGCrLuCnbb7V3jNJXeT8SUq_dhN" data-stitch-original-src="b9c5d687e8338dbd===../../assets/04ed83d0e67d9704b94da83f5c43000c139813d15be8396f9422302a980d628e.jpg"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">LifePath</span><span class="font-label-sm text-label-sm text-on-surface-variant font-bold leading-tight">Reels &amp; Share</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Sound &amp; Filter Mode" class="w-11 h-11 flex items-center justify-center rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">tune</span></button><button aria-label="Profile" class="w-11 h-11 p-0.5 flex items-center justify-center rounded-full hover:scale-105 transition-transform"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrAmezG1txDY37qVZrPjZnzqGX_Ta37ubDYPHfccH7fO9s9BYtYcqR6N8x13exikr8ZWgfrYc0X0B2KVG9kUadDcX0p8mafcf8cl6z1QfnzHFNCUFMDwNieFTD60woW3senFMxZ3Jnjx982xtSF4RZhfsdpYoZHxhLvcbTx9jMVnGmTfUqLpFUA6fKcNkv1ALa5E-mN14LSO5MuGaHG9dqQ1xwqLyAXUTN_ytoICj9GqnIl2" data-stitch-original-src="eab8e99588c67f49===../../assets/eb3c106eed4382ccd93c6cea80c86eb958412a7c0d608f825023be76ccac939f.jpg"></button></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 bg-surface min-h-screen"><div class="flex flex-col w-full px-margin pb-6 gap-space-lg select-none">
+<!-- Mode / Action Subheader Bar -->
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-container text-on-primary">
+<span class="material-symbols-outlined text-[18px]">movie_filter</span>
+</span>
+<div>
+<p class="font-headline-sm text-headline-sm text-on-surface leading-tight">Story Reel Studio</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-medium">Auto-generated from 4 world chapters</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-full shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-sm text-label-sm text-primary font-bold tracking-wider">LIVE 4K</span>
+</div>
+</div>
+<!-- Vertical 9:16 Reel Player Container -->
+<div class="relative w-full max-w-sm mx-auto aspect-[9/16] rounded-xl overflow-hidden shadow-2xl bg-on-surface flex flex-col justify-between" id="reelContainer">
+<!-- Map Underlay Canvas with Perspective Simulation -->
+<div class="absolute inset-0 z-0 overflow-hidden" id="mapWrapper">
+<div class="w-full h-full bg-cover bg-center transition-all duration-700 ease-out animate-camera-bird" data-location="Kyoto, Japan" id="reelMapCanvas" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrASZ9Qq-O5qMIXw5V1aB9sMwj5DZymFwQv-Un19di4KOudFwFmVb1LBz3WLVrx357bL0lIPdKi1DYGKpEmk-kelpaf7sBQjaMePSLSenEqJbCNSsJI2MD_hHuIVda19AaXF0-bwN-SQ3qgcfWPBi_3FgriUGFQD5MxdXYPmvaRR6EKt1Dd4YyPV5BeFdca14GoohREcbR0FFNM7QRMailKactdVX8SZS1MDrPSet5XwoeVamQ&#39;)" data-stitch-original-style="16edf37fa4dc3c5b===../../assets/4f84d85cea653dcbb6dc4a30a75da9efaa4865e1a41e3b8cdf0ca31cb4369362.png">
+</div>
+<!-- Cinematic Gradient Scrims -->
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface via-transparent to-on-surface/80 opacity-90 pointer-events-none"></div>
+<div class="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-secondary-container/20 mix-blend-overlay pointer-events-none"></div>
+<!-- Animated SVG Travel Path Over Map -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" fill="none" id="reelRouteSvg" viewBox="0 0 360 640">
+<!-- Glow Layer -->
+<path d="M-20 480 C 80 430, 110 320, 180 300 C 250 280, 270 170, 380 120" opacity="0.4" stroke="#fea52a" stroke-dasharray="8 6" stroke-linecap="round" stroke-width="8"></path>
+<!-- Active Path with Animated Trajectory -->
+<path class="animate-trail" d="M-20 480 C 80 430, 110 320, 180 300 C 250 280, 270 170, 380 120" id="flightTrajectory" stroke="#ff6b6b" stroke-dasharray="6 6" stroke-linecap="round" stroke-width="3.5"></path>
+<!-- Animated Pulse Marker -->
+<g transform="translate(180, 300)">
+<circle class="animate-ping" fill="#ff6b6b" opacity="0.35" r="16"></circle>
+<circle fill="#ffffff" r="9" stroke="#ae2f34" stroke-width="3"></circle>
+<circle fill="#ff6b6b" r="4"></circle>
+</g>
+</svg>
+<!-- Flash/Warp Transition Overlay Layer -->
+<div class="absolute inset-0 bg-gradient-to-b from-white/30 via-secondary-fixed/40 to-primary/30 pointer-events-none opacity-0 transition-opacity" id="fxTransitionOverlay"></div>
+<!-- Dynamic Cloud FX Layer for Cloud Sweep Transition -->
+<div class="absolute inset-0 pointer-events-none opacity-0 flex items-center justify-center overflow-hidden" id="cloudsFxLayer">
+<div class="w-[180%] h-full bg-gradient-to-r from-transparent via-white/80 to-transparent blur-xl transform rotate-12"></div>
+</div>
+</div>
+<!-- Floating Upward Particle Container -->
+<div class="absolute inset-0 pointer-events-none z-10 overflow-hidden" id="particleCanvas"><div style="position: absolute; left: 56.9368%; top: 67.9579%; font-size: 19px; pointer-events: none; filter: drop-shadow(rgba(0, 0, 0, 0.35) 0px 2px 8px); transition: transform 3248.14ms cubic-bezier(0.2, 0.8, 0.3, 1), opacity 3248.14ms ease-out; transform: translate(27.4355px, -241.942px) scale(1.15) rotate(26.6643deg); opacity: 0;" class>🌸</div><div style="position: absolute; left: 39.8919%; top: 68.0444%; font-size: 27px; pointer-events: none; filter: drop-shadow(rgba(0, 0, 0, 0.35) 0px 2px 8px); transition: transform 2736.58ms cubic-bezier(0.2, 0.8, 0.3, 1), opacity 2736.58ms ease-out; transform: translate(21.5065px, -270.767px) scale(1.15) rotate(1.73724deg); opacity: 0;" class>✈️</div><div style="position: absolute; left: 52.3298%; top: 55.6309%; font-size: 28px; pointer-events: none; filter: drop-shadow(rgba(0, 0, 0, 0.35) 0px 2px 8px); transition: transform 2850.07ms cubic-bezier(0.2, 0.8, 0.3, 1), opacity 2850.07ms ease-out; transform: translate(-14.7705px, -249.347px) scale(1.15) rotate(21.1157deg); opacity: 0;" class>💫</div><div style="position: absolute; left: 48.3866%; top: 62.6049%; font-size: 27px; pointer-events: none; filter: drop-shadow(rgba(0, 0, 0, 0.35) 0px 2px 8px); transition: transform 3763.26ms cubic-bezier(0.2, 0.8, 0.3, 1), opacity 3763.26ms ease-out; transform: translate(-7.39061px, -232.125px) scale(1.15) rotate(2.06298deg); opacity: 0;" class>✈️</div></div>
+<!-- Top Overlay: Story Segments & Audio Pill -->
+<div class="relative z-20 pt-4 px-4 flex flex-col gap-2.5">
+<!-- 4 Segmented Story Progress Bars -->
+<div class="grid grid-cols-4 gap-1.5 w-full">
+<!-- Scene 1: Tokyo (Completed) -->
+<div class="h-1 bg-surface-container-lowest/30 rounded-full overflow-hidden">
+<div class="h-full bg-surface-container-lowest w-full"></div>
+</div>
+<!-- Scene 2: Barcelona (Completed) -->
+<div class="h-1 bg-surface-container-lowest/30 rounded-full overflow-hidden">
+<div class="h-full bg-surface-container-lowest w-full"></div>
+</div>
+<!-- Scene 3: Kyoto (Active) -->
+<div class="h-1 bg-surface-container-lowest/30 rounded-full overflow-hidden">
+<div class="h-full bg-surface-container-lowest transition-all duration-200" id="currentSceneFill" style="width: 100%;"></div>
+</div>
+<!-- Scene 4: San Francisco (Upcoming) -->
+<div class="h-1 bg-surface-container-lowest/30 rounded-full overflow-hidden">
+<div class="h-full bg-surface-container-lowest w-0"></div>
+</div>
+</div>
+<!-- Header Elements: Audio Pill + City Geotag -->
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-on-surface/60 backdrop-blur-md shadow-sm">
+<span class="material-symbols-outlined text-[15px] text-secondary-container animate-pulse">music_note</span>
+<span class="font-label-sm text-label-sm text-surface-container-lowest font-medium truncate max-w-[140px]">
+            Nostalgic Acoustic Travel
+          </span>
+<span class="font-label-sm text-label-sm text-surface-container-lowest/70">(1:24)</span>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-lowest/20 backdrop-blur-md text-surface-container-lowest">
+<span class="material-symbols-outlined text-[14px] text-primary-container">location_on</span>
+<span class="font-label-sm text-label-sm tracking-wide">Kyoto • Stop 3/4</span>
+</div>
+</div>
+<!-- Visual Stop Transition FX Indicator Banner -->
+<div class="flex items-center justify-between bg-on-surface/75 backdrop-blur-md border border-surface-container-lowest/20 px-3 py-1.5 rounded-full shadow-lg" id="liveTransitionBadge"><div class="flex items-center gap-2 truncate"><span class="w-2 h-2 rounded-full bg-secondary-container animate-ping"></span><span class="material-symbols-outlined text-[16px] text-secondary-container" id="currentFxIcon">splitscreen</span><span class="font-label-sm text-label-sm text-surface-container-lowest font-semibold truncate" id="currentFxLabel">⚡ Multi-Stop Split Screen • Kyoto ⇄ Osaka (Overlapping Stops)</span></div><div class="flex items-center gap-1"><span class="px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[9px] font-bold uppercase tracking-wider">Dual View</span><button class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-[10px] font-bold active:scale-90 transition-transform flex items-center gap-0.5 shadow-xs" id="quickTriggerFxBtn"><span class="material-symbols-outlined text-[12px]">play_arrow</span> Split FX</button></div></div>
+</div>
+<!-- Center Floating 3D Flip Card Container -->
+<div class="relative z-20 px-4 my-auto flex flex-col items-center w-full"><div class="relative w-full max-w-sm rounded-2xl overflow-hidden shadow-[0_20px_50px_-10px_rgba(0,0,0,0.65)] border border-surface-container-lowest/30 bg-on-surface"><div class="relative h-64 w-full flex overflow-hidden"><div class="relative w-1/2 h-full overflow-hidden border-r-2 border-surface-container-lowest/80"><img alt="Kyoto Gion Machiya" class="w-full h-full object-cover scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrADLFMMOLgXz2NyKt5nO7wclhuxgGUech2jtg-01Pid2Up77bxd00uBYA7k38J-PK91YeI4ei6MBjvGqMgsFfK0-hkz-nV3fZ-BB2pkUFkmUZjQ0qx3A5buJPFg4BZVFFxOKdBt5wgmnMxnbGcMn2w3vcs_EQobFG5stKM_TajMo5tpz1hPRahZXIEpnM86XxaAwQ5H41i2t1QZyhEl3MYcYxqYr5YnHGrjRTN0XIvOQZH1mg" data-stitch-original-src="d67e1deb808d0c1e===../../assets/035518e7baa65107ddcb2cf7c874448a698f19e05121805c62b6916f37dc3feb.jpg"><div class="absolute inset-0 bg-gradient-to-t from-on-surface/90 via-transparent to-black/40"></div><div class="absolute top-2 left-2 flex flex-col gap-1"><span class="px-2 py-0.5 rounded-full bg-primary/90 text-on-primary font-label-sm text-[10px] font-bold backdrop-blur-md flex items-center gap-1 shadow-xs"><span class="material-symbols-outlined text-[11px]">temple_buddhist</span> Stop 3A</span></div><div class="absolute bottom-2.5 left-2.5 right-2 text-surface-container-lowest"><p class="font-headline-sm text-[14px] font-bold leading-tight font-serif italic text-white drop-shadow-sm">Gion Lanterns 🏮</p><p class="font-label-sm text-[10px] text-surface-container-lowest/80 font-medium">Kyoto • 18:45 JST</p></div></div><div class="relative w-1/2 h-full overflow-hidden"><img alt="Osaka Dotonbori" class="w-full h-full object-cover scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrASZ9Qq-O5qMIXw5V1aB9sMwj5DZymFwQv-Un19di4KOudFwFmVb1LBz3WLVrx357bL0lIPdKi1DYGKpEmk-kelpaf7sBQjaMePSLSenEqJbCNSsJI2MD_hHuIVda19AaXF0-bwN-SQ3qgcfWPBi_3FgriUGFQD5MxdXYPmvaRR6EKt1Dd4YyPV5BeFdca14GoohREcbR0FFNM7QRMailKactdVX8SZS1MDrPSet5XwoeVamQ" data-stitch-original-src="16edf37fa4dc3c5b===../../assets/4f84d85cea653dcbb6dc4a30a75da9efaa4865e1a41e3b8cdf0ca31cb4369362.png"><div class="absolute inset-0 bg-gradient-to-t from-on-surface/90 via-transparent to-black/40"></div><div class="absolute top-2 right-2 flex flex-col gap-1 items-end"><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[10px] font-bold backdrop-blur-md flex items-center gap-1 shadow-xs"><span class="material-symbols-outlined text-[11px]">ramen_dining</span> Stop 3B</span></div><div class="absolute bottom-2.5 left-2.5 right-2 text-surface-container-lowest"><p class="font-headline-sm text-[14px] font-bold leading-tight font-serif italic text-white drop-shadow-sm">Dotonbori Neon ⚡</p><p class="font-label-sm text-[10px] text-surface-container-lowest/80 font-medium">Osaka • 19:30 JST</p></div></div><div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-8 pointer-events-none flex flex-col items-center justify-center"><div class="w-7 h-7 rounded-full bg-surface-container-lowest text-on-surface shadow-xl flex items-center justify-center border-2 border-primary-container animate-pulse"><span class="material-symbols-outlined text-[16px] text-primary">compare_arrows</span></div></div></div><div class="px-3 py-2 bg-surface-container-lowest flex items-center justify-between border-t border-surface-container"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-primary">sync_alt</span><div class="flex flex-col"><span class="font-label-sm text-[11px] font-bold text-on-surface leading-tight">Overlapping Excursion Dual-Stream</span><span class="font-label-sm text-[10px] text-on-surface-variant">Same Day 14 • 45 km apart • Twin Cam</span></div></div><div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-full border border-surface-container"><span class="material-symbols-outlined text-[13px] text-secondary">lock</span><span class="font-label-sm text-[10px] font-semibold text-on-surface">Sync Locked</span></div></div></div></div>
+<!-- Bottom Player HUD (Scrubber, Controls & Angle View Selector) -->
+<div class="relative z-20 p-4 pt-2 flex flex-col gap-3 bg-gradient-to-t from-on-surface via-on-surface/90 to-transparent">
+<!-- Story Timeline Mini Scrubber -->
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-surface-container-lowest/80 font-mono" id="currTimeDisplay">0:38</span>
+<div class="relative flex-1 h-1.5 bg-surface-container-lowest/25 rounded-full cursor-pointer flex items-center" id="scrubTrack">
+<div class="h-full bg-gradient-to-r from-primary-container to-secondary-container rounded-full" id="scrubberFill" style="width: 85.5688%;"></div>
+<div class="absolute -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-surface-container-lowest shadow-md flex items-center justify-center transition-transform hover:scale-125" id="scrubberKnob" style="left: 85.5688%;">
+<div class="w-1.5 h-1.5 rounded-full bg-primary-container"></div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-surface-container-lowest/80 font-mono">0:45</span>
+</div>
+<!-- Playback Actions & Camera Mode -->
+<div class="flex items-center justify-between pt-1">
+<!-- Play / Pause & Mute -->
+<div class="flex items-center gap-2">
+<button aria-label="Pause or Play Reel" class="w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-95 shadow-lg transition-transform" id="playBtn">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">pause</span>
+</button>
+<button aria-label="Toggle Sound" class="w-9 h-9 rounded-full bg-surface-container-lowest/20 backdrop-blur-md text-surface-container-lowest flex items-center justify-center active:scale-95 transition-transform" id="muteBtn">
+<span class="material-symbols-outlined text-[19px]" id="volumeIcon">volume_up</span>
+</button>
+<button aria-label="Replay Scene" class="w-9 h-9 rounded-full bg-surface-container-lowest/20 backdrop-blur-md text-surface-container-lowest flex items-center justify-center active:scale-95 transition-transform" id="replayBtn">
+<span class="material-symbols-outlined text-[19px]">replay</span>
+</button>
+</div>
+<!-- Camera Perspective Toggle Chips -->
+<div class="flex items-center gap-1 bg-surface-container-lowest/15 backdrop-blur-md p-1 rounded-full" id="cameraModeGroup">
+<button class="px-2.5 py-1 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm font-bold shadow-xs transition-all camera-mode-btn" data-mode="3D Bird">
+            3D Bird
+          </button>
+<button class="px-2.5 py-1 rounded-full text-surface-container-lowest/80 hover:text-surface-container-lowest font-label-sm text-label-sm font-medium transition-all camera-mode-btn" data-mode="Follow">
+            Follow
+          </button>
+<button class="px-2.5 py-1 rounded-full text-surface-container-lowest/80 hover:text-surface-container-lowest font-label-sm text-label-sm font-medium transition-all camera-mode-btn" data-mode="Overview">
+            Overview
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Dedicated Stop Transition FX Studio Control Panel -->
+<div class="flex flex-col gap-3 bg-surface-container-low p-4 rounded-xl shadow-xs border border-surface-container">
+<div class="flex items-center justify-between pb-0.5">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">auto_videocam</span>
+<p class="font-headline-sm text-headline-sm text-on-surface leading-tight">Stop Transition FX</p>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-medium pt-0.5">Custom transitions between world milestones</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-[11px] font-bold" id="currentTransitionBadge">1.4s Dual Split</span>
+</div>
+<!-- Transition Selectable Option Cards Grid -->
+<div class="grid grid-cols-2 gap-2.5" id="transitionCardsContainer"><div class="transition-option-card relative p-3 rounded-xl bg-surface-container-lowest border-2 border-primary shadow-sm cursor-pointer flex flex-col justify-between gap-2 transition-all hover:shadow-md" data-duration="1.4s" data-icon="splitscreen" data-name="Multi-Stop Split Screen" data-tag="Dual concurrent milestone view with synced pan"><div class="flex items-start justify-between"><div class="w-9 h-9 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant"><span class="material-symbols-outlined text-[20px]">splitscreen</span></div><div class="flex items-center gap-1"><span class="px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[9px] font-bold">NEW</span><span class="card-status-badge px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-[10px] font-bold">Active</span></div></div><div><p class="font-label-lg text-label-lg font-bold text-on-surface leading-tight">Multi-Stop Split Screen</p><p class="font-label-sm text-[11px] text-on-surface-variant mt-0.5 line-clamp-2">Dual concurrent milestone view with synced pan</p></div><div class="flex items-center justify-between pt-1 border-t border-surface-container/60"><span class="font-label-sm text-[10px] text-on-surface-variant font-mono">1.4s • Dual Cam FX</span><button class="preview-fx-btn px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-[11px] font-semibold transition-colors flex items-center gap-0.5"><span class="material-symbols-outlined text-[13px]">play_arrow</span> FX</button></div></div>
+<!-- Transition 1: 3D Polaroid Flip (Active) -->
+<div class="transition-option-card relative p-3 rounded-xl bg-surface-container-lowest border-2 shadow-sm cursor-pointer flex flex-col justify-between gap-2 transition-all hover:shadow-md border-transparent" data-duration="0.8s" data-icon="flip" data-name="3D Polaroid Flip" data-tag="Smooth 3D card tumble &amp; flip into next memory">
+<div class="flex items-start justify-between">
+<div class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[20px]">flip</span>
+</div>
+<span class="card-status-badge px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-[10px] font-bold hidden">Active</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg font-bold text-on-surface leading-tight">3D Polaroid Flip</p>
+<p class="font-label-sm text-[11px] text-on-surface-variant mt-0.5 line-clamp-2">Smooth 3D card tumble &amp; flip into next memory</p>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-surface-container/60">
+<span class="font-label-sm text-[10px] text-on-surface-variant font-mono">0.8s • 3D Depth</span>
+<button class="preview-fx-btn px-2 py-0.5 rounded-full bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface font-label-sm text-[11px] font-semibold transition-colors flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">play_arrow</span> FX
+            </button>
+</div>
+</div>
+<!-- Transition 2: Warp Zoom-Through -->
+<div class="transition-option-card relative p-3 rounded-xl bg-surface-container-lowest border-2 border-transparent hover:border-outline-variant/60 shadow-xs cursor-pointer flex flex-col justify-between gap-2 transition-all hover:shadow-md" data-duration="1.1s" data-icon="travel_explore" data-name="Warp Zoom-Through" data-tag="Cinematic hyper-zoom dive into next location coordinates">
+<div class="flex items-start justify-between">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined text-[20px]">travel_explore</span>
+</div>
+<span class="card-status-badge hidden px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-[10px] font-bold">Active</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg font-bold text-on-surface leading-tight">Warp Zoom-Through</p>
+<p class="font-label-sm text-[11px] text-on-surface-variant mt-0.5 line-clamp-2">Cinematic hyper-zoom dive into next location coordinates</p>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-surface-container/60">
+<span class="font-label-sm text-[10px] text-on-surface-variant font-mono">1.1s • Hyperlapse</span>
+<button class="preview-fx-btn px-2 py-0.5 rounded-full bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface font-label-sm text-[11px] font-semibold transition-colors flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">play_arrow</span> FX
+            </button>
+</div>
+</div>
+<!-- Transition 3: Clouds & Wind Fly-Through -->
+<div class="transition-option-card relative p-3 rounded-xl bg-surface-container-lowest border-2 border-transparent hover:border-outline-variant/60 shadow-xs cursor-pointer flex flex-col justify-between gap-2 transition-all hover:shadow-md" data-duration="1.2s" data-icon="cloud_sync" data-name="Clouds &amp; Wind" data-tag="Atmospheric cloud sweep with whoosh sound FX">
+<div class="flex items-start justify-between">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[20px]">cloud_sync</span>
+</div>
+<span class="card-status-badge hidden px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-[10px] font-bold">Active</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg font-bold text-on-surface leading-tight">Clouds &amp; Wind</p>
+<p class="font-label-sm text-[11px] text-on-surface-variant mt-0.5 line-clamp-2">Atmospheric cloud sweep with whoosh sound FX</p>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-surface-container/60">
+<span class="font-label-sm text-[10px] text-on-surface-variant font-mono">1.2s • Whoosh SFX</span>
+<button class="preview-fx-btn px-2 py-0.5 rounded-full bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface font-label-sm text-[11px] font-semibold transition-colors flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">play_arrow</span> FX
+            </button>
+</div>
+</div>
+<!-- Transition 4: Filmstrip Slide -->
+<div class="transition-option-card relative p-3 rounded-xl bg-surface-container-lowest border-2 border-transparent hover:border-outline-variant/60 shadow-xs cursor-pointer flex flex-col justify-between gap-2 transition-all hover:shadow-md" data-duration="0.9s" data-icon="movie" data-name="Filmstrip Slide" data-tag="Vintage analog roll with subtle grain &amp; light leak">
+<div class="flex items-start justify-between">
+<div class="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">movie</span>
+</div>
+<span class="card-status-badge hidden px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-[10px] font-bold">Active</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg font-bold text-on-surface leading-tight">Filmstrip Slide</p>
+<p class="font-label-sm text-[11px] text-on-surface-variant mt-0.5 line-clamp-2">Vintage analog roll with subtle grain &amp; light leak</p>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-surface-container/60">
+<span class="font-label-sm text-[10px] text-on-surface-variant font-mono">0.9s • Retro Grain</span>
+<button class="preview-fx-btn px-2 py-0.5 rounded-full bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface font-label-sm text-[11px] font-semibold transition-colors flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">play_arrow</span> FX
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Customization Controls Panel -->
+<div class="flex flex-col gap-space-sm bg-surface-container-low p-4 rounded-xl shadow-xs">
+<div class="flex items-center justify-between pb-1">
+<p class="font-headline-sm text-headline-sm text-on-surface leading-tight">Reel Style &amp; Audio FX</p>
+<span class="font-label-sm text-label-sm text-primary font-bold">Presets: Sunset Gold</span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<!-- Toggle: Show Dates -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded-lg bg-surface-container-lowest text-on-surface shadow-xs active:scale-95 transition-all text-center">
+<span class="material-symbols-outlined text-primary mb-1">calendar_month</span>
+<span class="font-label-sm text-label-sm font-semibold">Show Dates</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[10px]">Enabled</span>
+</button>
+<!-- Toggle: Flight SFX -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded-lg bg-surface-container-lowest text-on-surface shadow-xs active:scale-95 transition-all text-center">
+<span class="material-symbols-outlined text-secondary mb-1">flight_takeoff</span>
+<span class="font-label-sm text-label-sm font-semibold">Flight Audio</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[10px]">Whoosh 3D</span>
+</button>
+<!-- Toggle: Emoji Trails -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded-lg bg-primary-fixed text-on-primary-fixed shadow-xs active:scale-95 transition-all text-center" id="emojiTrailsToggle">
+<span class="material-symbols-outlined text-primary mb-1">celebration</span>
+<span class="font-label-sm text-label-sm font-bold">Emoji Trails</span>
+<span class="font-label-sm text-label-sm text-on-primary-fixed-variant text-[10px]" id="emojiTrailsStatus">🌸 💫 Active</span>
+</button>
+</div>
+</div>
+<!-- Quick Share Grid Section -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<p class="font-label-lg text-label-lg text-on-surface font-bold">One-Tap Social Export</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Formatted for 9:16</span>
+</div>
+<div class="grid grid-cols-4 gap-2">
+<!-- Instagram Stories -->
+<button class="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-surface-container-lowest hover:bg-surface-container shadow-xs active:scale-95 transition-all">
+<div class="w-12 h-12 rounded-full bg-gradient-to-tr from-secondary-container via-primary-container to-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[24px]">camera</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold text-center leading-tight">IG Stories</span>
+</button>
+<!-- TikTok -->
+<button class="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-surface-container-lowest hover:bg-surface-container shadow-xs active:scale-95 transition-all">
+<div class="w-12 h-12 rounded-full bg-on-surface flex items-center justify-center text-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-[24px]">music_cast</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold text-center leading-tight">TikTok</span>
+</button>
+<!-- WhatsApp Status -->
+<button class="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-surface-container-lowest hover:bg-surface-container shadow-xs active:scale-95 transition-all">
+<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary shadow-sm">
+<span class="material-symbols-outlined text-[24px]">chat</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold text-center leading-tight">WhatsApp</span>
+</button>
+<!-- Save to Camera Roll -->
+<button class="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-surface-container-lowest hover:bg-surface-container shadow-xs active:scale-95 transition-all">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-[24px]">download</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold text-center leading-tight">Save 4K</span>
+</button>
+</div>
+</div>
+<!-- Primary Export Action Button -->
+<div class="flex flex-col gap-2 pt-1">
+<button class="w-full py-4 px-6 rounded-full bg-gradient-to-r from-primary via-primary-container to-secondary-container text-on-primary font-headline-sm text-headline-sm shadow-xl hover:shadow-2xl active:scale-[0.98] transition-all flex items-center justify-between" id="exportActionBtn">
+<div class="flex items-center gap-3">
+<span class="w-10 h-10 rounded-full bg-surface-container-lowest/20 flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-[26px]">video_library</span>
+</span>
+<div class="flex flex-col text-left">
+<span class="font-bold tracking-tight leading-snug">Export 4K Animated Reel</span>
+<span class="font-label-sm text-label-sm opacity-90 font-medium">Render queue ready • 0:45 Duration</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[24px]">arrow_forward</span>
+</button>
+<div class="flex items-center justify-center gap-2 text-on-surface-variant pt-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+<span class="font-label-sm text-label-sm">High-bitrate H.265 with lossless spatial sound</span>
+</div>
+</div>
+</div>
+<!-- Inline Interactive Script for Micro-Delight Particle Burst & Scrubber Loop & Transitions -->
+<script>
+  (function initStoryReelStudio() {
+    const particleBox = document.getElementById('particleCanvas');
+    const mapCanvas = document.getElementById('reelMapCanvas');
+    const reelContainer = document.getElementById('reelContainer');
+    const scrubberFill = document.getElementById('scrubberFill');
+    const scrubberKnob = document.getElementById('scrubberKnob');
+    const currentSceneFill = document.getElementById('currentSceneFill');
+    const currTimeDisplay = document.getElementById('currTimeDisplay');
+    const scrubTrack = document.getElementById('scrubTrack');
+    const playBtn = document.getElementById('playBtn');
+    const replayBtn = document.getElementById('replayBtn');
+    const cameraButtons = document.querySelectorAll('.camera-mode-btn');
+
+    // Transition Elements
+    const flipCard = document.getElementById('polaroidFlipCard');
+    const fxOverlay = document.getElementById('fxTransitionOverlay');
+    const cloudsFx = document.getElementById('cloudsFxLayer');
+    const currentFxLabel = document.getElementById('currentFxLabel');
+    const currentFxIcon = document.getElementById('currentFxIcon');
+    const currentTransitionBadge = document.getElementById('currentTransitionBadge');
+    const quickTriggerBtn = document.getElementById('quickTriggerFxBtn');
+    const transitionOptionCards = document.querySelectorAll('.transition-option-card');
+
+    let selectedTransition = '3D Polaroid Flip';
+    let isFlipped = false;
+
+    const emojis = ['🌸', '✨', '✈️', '📍', '💫', '💖'];
+    let isPlaying = true;
+    let particlesEnabled = true;
+
+    // Timeline state: Reel is 45 seconds total. Kyoto scene covers 0:20 - 0:38 approx.
+    let currentTime = 28.0;
+    const totalDuration = 45.0;
+
+    // Periodically spawn celebratory floating emojis upward along the trajectory
+    function spawnParticle(forcedEmoji) {
+      if (!particleBox || !particlesEnabled || !isPlaying) return;
+      const el = document.createElement('div');
+      const randomEmoji = forcedEmoji || emojis[Math.floor(Math.random() * emojis.length)];
+      // Spawn near the animated travel curve (30% to 75% width)
+      const startX = 25 + Math.random() * 55;
+      const startY = 55 + Math.random() * 30;
+      const size = 16 + Math.floor(Math.random() * 14);
+      const duration = 2200 + Math.random() * 1600;
+
+      el.textContent = randomEmoji;
+      el.style.position = 'absolute';
+      el.style.left = startX + '%';
+      el.style.top = startY + '%';
+      el.style.fontSize = size + 'px';
+      el.style.pointerEvents = 'none';
+      el.style.filter = 'drop-shadow(0 2px 8px rgba(0,0,0,0.35))';
+      el.style.transition = `transform ${duration}ms cubic-bezier(0.2, 0.8, 0.3, 1), opacity ${duration}ms ease-out`;
+      el.style.transform = 'translate(0px, 0px) scale(0.6)';
+      el.style.opacity = '0.95';
+
+      particleBox.appendChild(el);
+
+      requestAnimationFrame(() => {
+        const driftX = (Math.random() - 0.45) * 80;
+        const driftY = -(220 + Math.random() * 160);
+        const rotate = (Math.random() - 0.5) * 60;
+        el.style.transform = `translate(${driftX}px, ${driftY}px) scale(1.15) rotate(${rotate}deg)`;
+        el.style.opacity = '0';
+      });
+
+      setTimeout(() => {
+        el.remove();
+      }, duration + 100);
+    }
+
+    const particleInterval = setInterval(spawnParticle, 750);
+
+    // Dynamic Transition Execution Functions
+    function playTransition(name) {
+      const mode = name || selectedTransition;
+
+      if (mode === '3D Polaroid Flip') {
+        if (!flipCard) return;
+        isFlipped = !isFlipped;
+        flipCard.classList.toggle('is-flipped', isFlipped);
+        
+        // Spawn celebratory sparkle burst around flip
+        for (let i = 0; i < 8; i++) {
+          setTimeout(() => spawnParticle('✨'), i * 60);
+        }
+      } 
+      else if (mode === 'Warp Zoom-Through') {
+        if (!mapCanvas) return;
+        mapCanvas.classList.remove('animate-warp-zoom');
+        if (fxOverlay) {
+          fxOverlay.classList.remove('animate-flash-overlay');
+          void fxOverlay.offsetWidth;
+          fxOverlay.classList.add('animate-flash-overlay');
+        }
+        void mapCanvas.offsetWidth;
+        mapCanvas.classList.add('animate-warp-zoom');
+
+        for (let i = 0; i < 6; i++) {
+          setTimeout(() => spawnParticle('⚡'), i * 80);
+        }
+        setTimeout(() => {
+          mapCanvas.classList.remove('animate-warp-zoom');
+        }, 1150);
+      }
+      else if (mode === 'Clouds & Wind') {
+        if (!cloudsFx) return;
+        cloudsFx.classList.remove('animate-cloud-sweep');
+        void cloudsFx.offsetWidth;
+        cloudsFx.classList.add('animate-cloud-sweep');
+
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => spawnParticle('☁️'), i * 90);
+        }
+        setTimeout(() => {
+          cloudsFx.classList.remove('animate-cloud-sweep');
+        }, 1200);
+      }
+      else if (mode === 'Filmstrip Slide') {
+        if (!flipCard) return;
+        flipCard.classList.remove('animate-filmstrip');
+        void flipCard.offsetWidth;
+        flipCard.classList.add('animate-filmstrip');
+
+        for (let i = 0; i < 4; i++) {
+          setTimeout(() => spawnParticle('🎞️'), i * 70);
+        }
+        setTimeout(() => {
+          flipCard.classList.remove('animate-filmstrip');
+        }, 1000);
+      }
+    }
+
+    // Attach click listener to transition cards
+    transitionOptionCards.forEach(card => {
+      card.addEventListener('click', (e) => {
+        // Update Active Card Styling
+        transitionOptionCards.forEach(c => {
+          c.classList.remove('border-primary', 'shadow-sm');
+          c.classList.add('border-transparent', 'shadow-xs');
+          const badge = c.querySelector('.card-status-badge');
+          if (badge) badge.classList.add('hidden');
+        });
+
+        card.classList.remove('border-transparent', 'shadow-xs');
+        card.classList.add('border-primary', 'shadow-sm');
+        const activeBadge = card.querySelector('.card-status-badge');
+        if (activeBadge) activeBadge.classList.remove('hidden');
+
+        // Extract dataset info
+        selectedTransition = card.dataset.name;
+        const icon = card.dataset.icon;
+        const duration = card.dataset.duration;
+
+        // Update In-Player Banner
+        if (currentFxLabel) {
+          currentFxLabel.textContent = `Transition FX: ${selectedTransition} • Stop 3 → 4`;
+        }
+        if (currentFxIcon) {
+          currentFxIcon.textContent = icon;
+        }
+        if (currentTransitionBadge) {
+          currentTransitionBadge.textContent = `${duration} ${selectedTransition.split(' ')[0]}`;
+        }
+
+        // Execute dynamic visual effect preview immediately
+        playTransition(selectedTransition);
+      });
+    });
+
+    // Preview FX Button inside cards
+    const previewButtons = document.querySelectorAll('.preview-fx-btn');
+    previewButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const parentCard = btn.closest('.transition-option-card');
+        if (parentCard) {
+          parentCard.click();
+        }
+      });
+    });
+
+    // Quick Trigger button in live player banner
+    if (quickTriggerBtn) {
+      quickTriggerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playTransition();
+      });
+    }
+
+    // Clicking polaroid directly flips it
+    if (flipCard) {
+      flipCard.addEventListener('click', () => {
+        playTransition('3D Polaroid Flip');
+      });
+    }
+
+    // Timeline progress update loop (advances 0:28 -> 0:45)
+    function updateTimeline(seconds) {
+      currentTime = Math.max(0, Math.min(totalDuration, seconds));
+      const percentage = (currentTime / totalDuration) * 100;
+      
+      if (scrubberFill) scrubberFill.style.width = percentage + '%';
+      if (scrubberKnob) scrubberKnob.style.left = percentage + '%';
+      
+      // Scene segment progress for Kyoto scene (normalized roughly)
+      if (currentSceneFill) {
+        const scenePercent = Math.min(100, Math.max(0, ((currentTime - 18) / 18) * 100));
+        currentSceneFill.style.width = scenePercent + '%';
+      }
+
+      if (currTimeDisplay) {
+        const mins = Math.floor(currentTime / 60);
+        const secs = Math.floor(currentTime % 60);
+        currTimeDisplay.textContent = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+      }
+    }
+
+    // Timer tick for animated scrubber
+    let lastTimestamp = performance.now();
+    function reelLoop(now) {
+      const delta = (now - lastTimestamp) / 1000;
+      lastTimestamp = now;
+
+      if (isPlaying) {
+        let nextTime = currentTime + delta * 0.75;
+        if (nextTime >= totalDuration) {
+          nextTime = 0; // loop back seamlessly
+        }
+        updateTimeline(nextTime);
+      }
+      requestAnimationFrame(reelLoop);
+    }
+    requestAnimationFrame(reelLoop);
+
+    // Play/Pause button toggle
+    if (playBtn) {
+      playBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        const icon = playBtn.querySelector('.material-symbols-outlined');
+        if (icon) {
+          icon.textContent = isPlaying ? 'pause' : 'play_arrow';
+        }
+        if (reelContainer) {
+          reelContainer.classList.toggle('reel-paused', !isPlaying);
+        }
+      });
+    }
+
+    // Replay Button
+    if (replayBtn) {
+      replayBtn.addEventListener('click', () => {
+        updateTimeline(0);
+        if (!isPlaying && playBtn) playBtn.click();
+      });
+    }
+
+    // Interactive Scrubber seeking
+    if (scrubTrack) {
+      scrubTrack.addEventListener('click', (e) => {
+        const rect = scrubTrack.getBoundingClientRect();
+        const clickPos = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        updateTimeline(clickPos * totalDuration);
+      });
+    }
+
+    // Camera Perspective Switching ('3D Bird', 'Follow', 'Overview')
+    cameraButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        cameraButtons.forEach(b => {
+          b.className = 'px-2.5 py-1 rounded-full text-surface-container-lowest/80 hover:text-surface-container-lowest font-label-sm text-label-sm font-medium transition-all camera-mode-btn';
+        });
+        btn.className = 'px-2.5 py-1 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm font-bold shadow-xs transition-all camera-mode-btn';
+
+        const mode = btn.dataset.mode;
+        if (!mapCanvas) return;
+
+        mapCanvas.classList.remove('animate-camera-bird', 'animate-camera-follow', 'animate-camera-overview');
+        // Trigger small bounce feedback & reapply animation
+        void mapCanvas.offsetWidth;
+
+        if (mode === '3D Bird') {
+          mapCanvas.classList.add('animate-camera-bird');
+        } else if (mode === 'Follow') {
+          mapCanvas.classList.add('animate-camera-follow');
+        } else if (mode === 'Overview') {
+          mapCanvas.classList.add('animate-camera-overview');
+        }
+
+        // Particle burst confirmation on camera mode change
+        for (let i = 0; i < 4; i++) {
+          setTimeout(spawnParticle, i * 80);
+        }
+      });
+    });
+
+    // Toggle Emoji Trails button
+    const emojiToggle = document.getElementById('emojiTrailsToggle');
+    const emojiStatus = document.getElementById('emojiTrailsStatus');
+    if (emojiToggle) {
+      emojiToggle.addEventListener('click', () => {
+        particlesEnabled = !particlesEnabled;
+        if (particlesEnabled) {
+          emojiToggle.className = 'flex flex-col items-center justify-center p-2.5 rounded-lg bg-primary-fixed text-on-primary-fixed shadow-xs active:scale-95 transition-all text-center';
+          if (emojiStatus) {
+            emojiStatus.textContent = '🌸 💫 Active';
+            emojiStatus.className = 'font-label-sm text-label-sm text-on-primary-fixed-variant text-[10px]';
+          }
+          for (let i = 0; i < 6; i++) setTimeout(spawnParticle, i * 50);
+        } else {
+          emojiToggle.className = 'flex flex-col items-center justify-center p-2.5 rounded-lg bg-surface-container-lowest text-on-surface shadow-xs active:scale-95 transition-all text-center';
+          if (emojiStatus) {
+            emojiStatus.textContent = 'Muted';
+            emojiStatus.className = 'font-label-sm text-label-sm text-on-surface-variant text-[10px]';
+          }
+        }
+      });
+    }
+
+    // Audio mute toggle
+    const muteBtn = document.getElementById('muteBtn');
+    const volumeIcon = document.getElementById('volumeIcon');
+    if (muteBtn && volumeIcon) {
+      let isMuted = false;
+      muteBtn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        volumeIcon.textContent = isMuted ? 'volume_off' : 'volume_up';
+      });
+    }
+
+    // Export Feedback Simulation
+    const exportBtn = document.getElementById('exportActionBtn');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', () => {
+        for (let i = 0; i < 14; i++) {
+          setTimeout(spawnParticle, i * 50);
+        }
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe px-margin pointer-events-none" data-active-classes="bg-primary-container text-on-primary font-bold shadow-[0_8px_20px_-2px_rgba(255,107,107,0.35)]"><div class="max-w-md mx-auto mb-2 p-1.5 bg-surface-container-lowest/90 backdrop-blur-2xl rounded-full shadow-[0_16px_40px_-6px_rgba(22,26,50,0.12)] flex items-center justify-between pointer-events-auto"><a class="flex flex-1 flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5" data-path="journey-map" href="#"><span class="material-symbols-outlined text-[22px]">map</span><span class="font-label-sm text-label-sm">Map</span></a><a class="flex flex-1 flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5" data-path="timeline" href="#"><span class="material-symbols-outlined text-[22px]">route</span><span class="font-label-sm text-label-sm">Timeline</span></a><div class="px-1 flex items-center justify-center"><a aria-label="Add Event" class="w-13 h-13 -my-3 flex items-center justify-center rounded-full bg-gradient-to-tr from-primary to-primary-container text-on-primary shadow-[0_12px_28px_-4px_rgba(255,107,107,0.45)] hover:scale-105 active:scale-95 transition-all" data-path="add-event" href="#"><span class="material-symbols-outlined text-[28px]">add_location_alt</span></a></div><a class="flex flex-1 flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5" data-path="reels-and-share" href="#"><span class="material-symbols-outlined text-[22px]">movie_edit</span><span class="font-label-sm text-label-sm">Reels</span></a><a class="flex flex-1 flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5" data-path="memory-vault" href="#"><span class="material-symbols-outlined text-[22px]">photo_library</span><span class="font-label-sm text-label-sm">Vault</span></a></div></nav>
+
+</body></html>

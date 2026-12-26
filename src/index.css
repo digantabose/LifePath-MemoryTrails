@@ -1,0 +1,417 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+
+  /* Stitch Design System Palette */
+  --color-primary: #ae2f34;
+  --color-primary-container: #ff6b6b;
+  --color-primary-fixed: #ffdad8;
+  --color-primary-fixed-dim: #ffb3b0;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #6d0010;
+  --color-on-primary-fixed: #410006;
+  --color-on-primary-fixed-variant: #8c1520;
+
+  --color-secondary: #875200;
+  --color-secondary-container: #fea52a;
+  --color-secondary-fixed: #ffddba;
+  --color-secondary-fixed-dim: #ffb865;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #6a4000;
+  --color-on-secondary-fixed: #2b1700;
+  --color-on-secondary-fixed-variant: #663d00;
+
+  --color-tertiary: #005db8;
+  --color-tertiary-container: #589bff;
+  --color-tertiary-fixed: #d6e3ff;
+  --color-tertiary-fixed-dim: #a9c7ff;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #003268;
+  --color-on-tertiary-fixed: #001b3e;
+  --color-on-tertiary-fixed-variant: #00468c;
+
+  --color-surface: #fbf8ff;
+  --color-surface-bright: #fbf8ff;
+  --color-surface-dim: #d5d8f8;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f4f2ff;
+  --color-surface-container: #ececff;
+  --color-surface-container-high: #e5e6ff;
+  --color-surface-container-highest: #dee0ff;
+  --color-surface-variant: #dee0ff;
+  --color-background: #fbf8ff;
+
+  --color-on-surface: #161a32;
+  --color-on-background: #161a32;
+  --color-on-surface-variant: #584140;
+  --color-inverse-surface: #2b2f48;
+  --color-inverse-on-surface: #f0efff;
+  --color-inverse-primary: #ffb3b0;
+
+  --color-outline: #8c706f;
+  --color-outline-variant: #e0bfbd;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+}
+
+@layer base {
+  html,
+  body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: #fbf8ff;
+    color: #161a32;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  body {
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.material-filled {
+  font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Map Trail, Flight, Radar, EQ Animations */
+@keyframes marchDashes {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes trailGlowPulse {
+  0%, 100% {
+    opacity: 0.35;
+    stroke-width: 3.5px;
+  }
+  50% {
+    opacity: 0.78;
+    stroke-width: 5.5px;
+  }
+}
+
+@keyframes planeFlightBob {
+  0% {
+    transform: translate(-50%, -50%) translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-6px) rotate(4deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) translateY(0px) rotate(-2deg);
+  }
+}
+
+@keyframes radarWave {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes eqBarPulse {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes driftParticle {
+  0% {
+    transform: translate(0px, 0px) scale(0.6) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(var(--drift-x, 12px), var(--drift-y, -240px)) scale(1.15) rotate(var(--drift-r, 25deg));
+    opacity: 0;
+  }
+}
+
+/* Cinematic Camera Panning */
+@keyframes cameraPanBird {
+  0% {
+    transform: scale(1.15) translate(0px, 0px) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.28) translate(-16px, -20px) rotate(1.1deg);
+  }
+  50% {
+    transform: scale(1.36) translate(10px, -38px) rotate(-1deg);
+  }
+  75% {
+    transform: scale(1.24) translate(18px, -16px) rotate(0.7deg);
+  }
+  100% {
+    transform: scale(1.15) translate(0px, 0px) rotate(0deg);
+  }
+}
+
+@keyframes cameraPanFollow {
+  0% {
+    transform: scale(1.38) translate(-22px, 18px) rotate(-1.5deg);
+  }
+  50% {
+    transform: scale(1.48) translate(14px, -30px) rotate(1.2deg);
+  }
+  100% {
+    transform: scale(1.38) translate(-22px, 18px) rotate(-1.5deg);
+  }
+}
+
+@keyframes cameraPanOverview {
+  0% {
+    transform: scale(1.04) translate(0px, 0px);
+  }
+  50% {
+    transform: scale(1.09) translate(-5px, -10px);
+  }
+  100% {
+    transform: scale(1.04) translate(0px, 0px);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-0.8deg);
+  }
+}
+
+@keyframes warpZoomEffect {
+  0% {
+    transform: scale(1.15) rotate(0deg);
+    filter: blur(0px) brightness(1);
+  }
+  35% {
+    transform: scale(2.6) rotate(2.5deg);
+    filter: blur(5px) brightness(1.35);
+  }
+  70% {
+    transform: scale(2.9) rotate(-2deg);
+    filter: blur(5px) brightness(1.4);
+  }
+  100% {
+    transform: scale(1.15) rotate(0deg);
+    filter: blur(0px) brightness(1);
+  }
+}
+
+@keyframes cloudSweep {
+  0% {
+    opacity: 0;
+    transform: scale(1.5) translateX(-65%);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.2) translateX(0%);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9) translateX(65%);
+  }
+}
+
+@keyframes filmstripSlide {
+  0% {
+    transform: translateY(0);
+    filter: brightness(1) sepia(0);
+  }
+  30% {
+    transform: translateY(-48px);
+    filter: brightness(1.25) sepia(0.35);
+  }
+  70% {
+    transform: translateY(48px);
+    filter: brightness(1.3) sepia(0.4);
+  }
+  100% {
+    transform: translateY(0);
+    filter: brightness(1) sepia(0);
+  }
+}
+
+@keyframes flashWarp {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-dash-trail {
+  stroke-dasharray: 6 6;
+  animation: marchDashes 2.2s linear infinite;
+}
+.animate-trail-glow {
+  animation: trailGlowPulse 2.8s ease-in-out infinite;
+}
+.animate-flight-bob {
+  animation: planeFlightBob 3.2s ease-in-out infinite;
+}
+.radar-ring {
+  animation: radarWave 2.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+.radar-ring-delayed {
+  animation: radarWave 2.6s cubic-bezier(0.215, 0.61, 0.355, 1) 1.3s infinite;
+}
+.eq-bar-1 {
+  animation: eqBarPulse 1.1s ease-in-out infinite;
+}
+.eq-bar-2 {
+  animation: eqBarPulse 0.85s ease-in-out 0.2s infinite;
+}
+.eq-bar-3 {
+  animation: eqBarPulse 1.3s ease-in-out 0.4s infinite;
+}
+.eq-bar-4 {
+  animation: eqBarPulse 0.95s ease-in-out 0.15s infinite;
+}
+.eq-bar-5 {
+  animation: eqBarPulse 1.15s ease-in-out 0.35s infinite;
+}
+.animate-camera-bird {
+  animation: cameraPanBird 18s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.animate-camera-follow {
+  animation: cameraPanFollow 12s ease-in-out infinite;
+}
+.animate-camera-overview {
+  animation: cameraPanOverview 24s ease-in-out infinite;
+}
+.animate-milestone-float {
+  animation: gentleFloat 4.2s ease-in-out infinite;
+}
+.animate-warp-zoom {
+  animation: warpZoomEffect 1.1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.animate-cloud-sweep {
+  animation: cloudSweep 1.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.animate-filmstrip {
+  animation: filmstripSlide 0.95s cubic-bezier(0.45, 0, 0.15, 1);
+}
+.animate-flash-overlay {
+  animation: flashWarp 0.8s ease-out forwards;
+}
+
+.reel-paused .animate-camera-bird,
+.reel-paused .animate-camera-follow,
+.reel-paused .animate-camera-overview,
+.reel-paused .animate-dash-trail,
+.reel-paused .animate-milestone-float {
+  animation-play-state: paused;
+}
+
+.perspective-container {
+  perspective: 1200px;
+}
+.polaroid-flip-card {
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.polaroid-flip-card.is-flipped {
+  transform: perspective(1000px) rotateY(180deg) scale(0.96);
+}
+.flip-face-front,
+.flip-face-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.material-symbols-outlined.filled {
+  font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
+}
+
+@keyframes screenEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.screen-enter {
+  animation: screenEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dash-trail,
+  .animate-trail-glow,
+  .animate-flight-bob,
+  .radar-ring,
+  .radar-ring-delayed,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3,
+  .eq-bar-4,
+  .eq-bar-5,
+  .animate-camera-bird,
+  .animate-camera-follow,
+  .animate-camera-overview,
+  .animate-milestone-float,
+  .animate-warp-zoom,
+  .animate-cloud-sweep,
+  .animate-filmstrip,
+  .animate-flash-overlay,
+  .screen-enter {
+    animation: none !important;
+  }
+}

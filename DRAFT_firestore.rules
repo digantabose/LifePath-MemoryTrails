@@ -1,0 +1,311 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Identity & Safety Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedSignedIn() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isVerifiedSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isStrLen(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptStrLen(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isOptBool(data, key) {
+      return !(key in data) || (data[key] is bool);
+    }
+
+    function isOptNum(data, key, minVal, maxVal) {
+      return !(key in data) || ((data[key] is number) && data[key] >= minVal && data[key] <= maxVal);
+    }
+
+    function isValidUrl(val) {
+      return val is string && val.size() <= 1000 && (val.size() == 0 || val.matches('^https://.*'));
+    }
+
+    // Entity Validators
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'handle', 'email', 'autoSync', 'renderQuality', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'handle', 'email', 'bio', 'avatarUrl', 'tierLabel', 'autoSync', 'renderQuality', 'lowPowerGps', 'storeHighResLocally', 'backgroundBreadcrumbs', 'interests', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && isStrLen(data.displayName, 1, 80)
+        && isStrLen(data.handle, 1, 40)
+        && isStrLen(data.email, 3, 160)
+        && isOptStrLen(data, 'bio', 280)
+        && (!('avatarUrl' in data) || isValidUrl(data.avatarUrl))
+        && isOptStrLen(data, 'tierLabel', 60)
+        && data.autoSync is bool
+        && (data.renderQuality in ['High', 'Balanced', 'Saver'])
+        && isOptBool(data, 'lowPowerGps')
+        && isOptBool(data, 'storeHighResLocally')
+        && isOptBool(data, 'backgroundBreadcrumbs')
+        && (!('interests' in data) || (data.interests is list && data.interests.size() <= 12))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChapter(data) {
+      return data.keys().hasAll(['ownerId', 'title', 'location', 'shortLabel', 'year', 'dateLabel', 'category', 'trailStyle', 'transitionEffect', 'isFavorite', 'isPublic', 'orderIndex', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'location', 'shortLabel', 'coordinates', 'mapX', 'mapY', 'year', 'dateLabel', 'durationLabel', 'seasonLabel', 'category', 'categoryLabel', 'trailStyle', 'transitionEffect', 'summary', 'journalQuote', 'journalBody', 'weatherLabel', 'companions', 'stepsCount', 'audioTitle', 'audioDuration', 'audioTranscript', 'audioUrl', 'travelers', 'routeLegs', 'expenses', 'budget', 'baseCurrency', 'moodTags', 'photos', 'isFavorite', 'isPublic', 'orderIndex', 'photoCountLabel', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && isStrLen(data.title, 1, 120)
+        && isStrLen(data.location, 1, 120)
+        && isStrLen(data.shortLabel, 1, 28)
+        && isOptStrLen(data, 'coordinates', 64)
+        && isOptNum(data, 'mapX', 0, 400)
+        && isOptNum(data, 'mapY', 0, 360)
+        && data.year is number && data.year >= 1900 && data.year <= 2100
+        && isStrLen(data.dateLabel, 1, 64)
+        && isOptStrLen(data, 'durationLabel', 40)
+        && isOptStrLen(data, 'seasonLabel', 40)
+        && (data.category in ['solo', 'milestone', 'friends', 'relocation', 'sabbatical', 'vacation'])
+        && isOptStrLen(data, 'categoryLabel', 40)
+        && (data.trailStyle in ['flight', 'road', 'train', 'stardust'])
+        && (data.transitionEffect in ['split', 'flip', 'warp', 'cloud', 'film'])
+        && isOptStrLen(data, 'summary', 600)
+        && isOptStrLen(data, 'journalQuote', 400)
+        && isOptStrLen(data, 'journalBody', 1200)
+        && isOptStrLen(data, 'weatherLabel', 40)
+        && isOptStrLen(data, 'companions', 80)
+        && isOptNum(data, 'stepsCount', 0, 500000)
+        && isOptStrLen(data, 'audioTitle', 120)
+        && isOptStrLen(data, 'audioDuration', 20)
+        && isOptStrLen(data, 'audioTranscript', 300)
+        && (!('audioUrl' in data) || isValidUrl(data.audioUrl))
+        && (!('travelers' in data) || (data.travelers is list && data.travelers.size() <= 20))
+        && (!('routeLegs' in data) || (data.routeLegs is list && data.routeLegs.size() <= 30))
+        && (!('expenses' in data) || (data.expenses is list && data.expenses.size() <= 50))
+        && isOptNum(data, 'budget', 0, 10000000)
+        && (!('baseCurrency' in data) || (data.baseCurrency in ['USD', 'EUR', 'GBP', 'JPY', 'INR', 'BDT', 'CAD', 'AUD']))
+        && (!('moodTags' in data) || (data.moodTags is list && data.moodTags.size() <= 12))
+        && (!('photos' in data) || (data.photos is list && data.photos.size() <= 20))
+        && data.isFavorite is bool
+        && data.isPublic is bool
+        && data.orderIndex is number && data.orderIndex >= 0 && data.orderIndex <= 10000
+        && isOptStrLen(data, 'photoCountLabel', 40)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSharedTrail(data) {
+      return data.keys().hasAll(['ownerId', 'slug', 'title', 'isPublicViewerEnabled', 'allowGuestWishes', 'allowDownloads', 'likesCount', 'wishesCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'slug', 'title', 'dateRange', 'isPublicViewerEnabled', 'allowGuestWishes', 'allowDownloads', 'likesCount', 'wishesCount', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && isStrLen(data.slug, 1, 80)
+        && isStrLen(data.title, 1, 120)
+        && isOptStrLen(data, 'dateRange', 64)
+        && data.isPublicViewerEnabled is bool
+        && data.allowGuestWishes is bool
+        && data.allowDownloads is bool
+        && data.likesCount is number && data.likesCount >= 0 && data.likesCount <= 1000000
+        && data.wishesCount is number && data.wishesCount >= 0 && data.wishesCount <= 100000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWish(data) {
+      return data.keys().hasAll(['authorId', 'authorName', 'authorInitials', 'message', 'createdAt'])
+        && data.keys().hasOnly(['authorId', 'authorName', 'authorInitials', 'message', 'accent', 'createdAt'])
+        && isValidId(data.authorId)
+        && isStrLen(data.authorName, 1, 80)
+        && isStrLen(data.authorInitials, 1, 4)
+        && isStrLen(data.message, 1, 400)
+        && (!('accent' in data) || (data.accent in ['primary', 'tertiary', 'secondary']))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSyncItem(data) {
+      return data.keys().hasAll(['ownerId', 'title', 'detail', 'kind', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'detail', 'kind', 'status', 'timeLabel', 'thumbnailUrl', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && isStrLen(data.title, 1, 120)
+        && isStrLen(data.detail, 1, 120)
+        && (data.kind in ['photo', 'audio', 'pin'])
+        && (data.status in ['pending', 'encrypted', 'ready', 'synced'])
+        && isOptStrLen(data, 'timeLabel', 40)
+        && (!('thumbnailUrl' in data) || isValidUrl(data.thumbnailUrl))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function trailParent(trailId) {
+      return get(/databases/$(database)/documents/sharedTrails/$(trailId)).data;
+    }
+
+    // 1. Private User Profiles (PII Isolated)
+    match /users/{userId} {
+      allow get: if isVerifiedOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName', 'handle', 'bio', 'avatarUrl', 'tierLabel',
+          'autoSync', 'renderQuality', 'lowPowerGps', 'storeHighResLocally',
+          'backgroundBreadcrumbs', 'interests', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedOwner(userId) && isValidId(userId);
+    }
+
+    // 2. Life Chapters
+    match /chapters/{chapterId} {
+      allow get: if isValidId(chapterId)
+        && resource != null
+        && (existing().isPublic == true || (isSignedIn() && isOwner(existing().ownerId)));
+      allow list: if (resource.data.isPublic == true || (isSignedIn() && isOwner(resource.data.ownerId)));
+      allow create: if isVerifiedSignedIn()
+        && isValidId(chapterId)
+        && isValidChapter(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedSignedIn()
+        && isValidId(chapterId)
+        && isOwner(existing().ownerId)
+        && isValidChapter(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'title', 'location', 'shortLabel', 'coordinates', 'mapX', 'mapY',
+          'year', 'dateLabel', 'durationLabel', 'seasonLabel', 'category',
+          'categoryLabel', 'trailStyle', 'transitionEffect', 'summary',
+          'journalQuote', 'journalBody', 'weatherLabel', 'companions',
+          'stepsCount', 'audioTitle', 'audioDuration', 'audioTranscript',
+          'audioUrl', 'travelers', 'routeLegs', 'expenses', 'budget', 'baseCurrency',
+          'moodTags', 'photos', 'isFavorite', 'isPublic', 'orderIndex',
+          'photoCountLabel', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedSignedIn() && isValidId(chapterId) && isOwner(existing().ownerId);
+    }
+
+    // 3. Shared Trails
+    match /sharedTrails/{trailId} {
+      allow get: if isValidId(trailId)
+        && (
+          (resource == null && isSignedIn() && trailId == 'trail-' + request.auth.uid)
+          || (resource != null && (existing().isPublicViewerEnabled == true || (isSignedIn() && isOwner(existing().ownerId))))
+        );
+      allow list: if (resource.data.isPublicViewerEnabled == true || (isSignedIn() && isOwner(resource.data.ownerId)));
+      allow create: if isVerifiedSignedIn()
+        && isValidId(trailId)
+        && isValidSharedTrail(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().likesCount == 0
+        && incoming().wishesCount == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedSignedIn()
+        && isValidId(trailId)
+        && isValidSharedTrail(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isOwner(existing().ownerId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'slug', 'title', 'dateRange', 'isPublicViewerEnabled',
+            'allowGuestWishes', 'allowDownloads', 'updatedAt'
+          ]))
+          || (existing().isPublicViewerEnabled == true
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likesCount', 'updatedAt'])
+            && incoming().likesCount == existing().likesCount + 1)
+          || (existing().isPublicViewerEnabled == true
+            && existing().allowGuestWishes == true
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['wishesCount', 'updatedAt'])
+            && incoming().wishesCount == existing().wishesCount + 1)
+        );
+      allow delete: if isVerifiedSignedIn() && isValidId(trailId) && isOwner(existing().ownerId);
+
+      // 4. Guestbook Wishes Subcollection (Master Gate checks parent trail)
+      match /wishes/{wishId} {
+        allow get: if isValidId(trailId) && isValidId(wishId)
+          && exists(/databases/$(database)/documents/sharedTrails/$(trailId))
+          && (trailParent(trailId).isPublicViewerEnabled == true || (isSignedIn() && isOwner(trailParent(trailId).ownerId)));
+        allow list: if isValidId(trailId)
+          && exists(/databases/$(database)/documents/sharedTrails/$(trailId))
+          && (trailParent(trailId).isPublicViewerEnabled == true || (isSignedIn() && isOwner(trailParent(trailId).ownerId)));
+        allow create: if isVerifiedSignedIn()
+          && isValidId(trailId)
+          && isValidId(wishId)
+          && isValidWish(incoming())
+          && incoming().authorId == request.auth.uid
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/sharedTrails/$(trailId))
+          && trailParent(trailId).isPublicViewerEnabled == true
+          && trailParent(trailId).allowGuestWishes == true;
+        allow update: if false;
+        allow delete: if isVerifiedSignedIn()
+          && isValidId(trailId)
+          && isValidId(wishId)
+          && exists(/databases/$(database)/documents/sharedTrails/$(trailId))
+          && (isOwner(existing().authorId) || isOwner(trailParent(trailId).ownerId));
+      }
+    }
+
+    // 5. Offline Sync Queue (Strictly Owner Private)
+    match /syncQueue/{itemId} {
+      allow get: if isVerifiedSignedIn() && isValidId(itemId) && isOwner(existing().ownerId);
+      allow list: if isVerifiedSignedIn() && isOwner(resource.data.ownerId);
+      allow create: if isVerifiedSignedIn()
+        && isValidId(itemId)
+        && isValidSyncItem(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedSignedIn()
+        && isValidId(itemId)
+        && isOwner(existing().ownerId)
+        && isValidSyncItem(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'title', 'detail', 'status', 'timeLabel', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedSignedIn() && isValidId(itemId) && isOwner(existing().ownerId);
+    }
+  }
+}

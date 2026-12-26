@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-high": "#e5e6ff", "on-surface-variant": "#584140", "on-primary-fixed-variant": "#8c1520", "on-secondary": "#ffffff", "primary-fixed": "#ffdad8", "surface-container": "#ececff", "on-secondary-container": "#6a4000", "on-error-container": "#93000a", "inverse-on-surface": "#f0efff", "on-secondary-fixed-variant": "#663d00", "secondary-fixed": "#ffddba", "surface-container-low": "#f4f2ff", "error": "#ba1a1a", "surface-container-lowest": "#ffffff", "surface": "#fbf8ff", "on-primary": "#ffffff", "on-error": "#ffffff", "secondary-container": "#fea52a", "background": "#fbf8ff", "tertiary-fixed-dim": "#a9c7ff", "inverse-primary": "#ffb3b0", "surface-dim": "#d5d8f8", "on-secondary-fixed": "#2b1700", "on-tertiary-container": "#003268", "surface-container-highest": "#dee0ff", "surface-bright": "#fbf8ff", "tertiary-fixed": "#d6e3ff", "on-primary-container": "#6d0010", "outline-variant": "#e0bfbd", "error-container": "#ffdad6", "secondary": "#875200", "outline": "#8c706f", "surface-variant": "#dee0ff", "secondary-fixed-dim": "#ffb865", "primary-container": "#ff6b6b", "on-surface": "#161a32", "on-primary-fixed": "#410006", "tertiary-container": "#589bff", "primary-fixed-dim": "#ffb3b0", "tertiary": "#005db8", "on-tertiary-fixed": "#001b3e", "on-background": "#161a32", "surface-tint": "#ae2f34", "primary": "#ae2f34", "on-tertiary-fixed-variant": "#00468c", "inverse-surface": "#2b2f48", "on-tertiary": "#ffffff" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "margin-tablet": "2rem", "space-lg": "1.5rem", "space-xl": "2.5rem", "gutter-desktop": "1.5rem", "margin": "1rem", "space-xs": "0.25rem", "gutter": "1rem", "space-sm": "0.5rem", "margin-desktop": "3rem", "space-md": "1rem", "gutter-tablet": "1.25rem" }, fontFamily: { "label-md": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "display-hero-mobile": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "display-hero": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"] }, fontSize: { "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.03em", fontWeight: "600" }], "headline-md": ["22px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "display-hero-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "700" }], "body-md": ["15px", { lineHeight: "22px", letterSpacing: "0em", fontWeight: "400" }], "display-hero": ["44px", { lineHeight: "52px", letterSpacing: "-0.03em", fontWeight: "800" }], "headline-sm": ["18px", { lineHeight: "26px", letterSpacing: "0em", fontWeight: "600" }], "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }], "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.02em", fontWeight: "600" }], "body-sm": ["13px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "400" }], "headline-lg-mobile": ["26px", { lineHeight: "34px", letterSpacing: "-0.01em", fontWeight: "700" }], "body-lg": ["17px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "400" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100vh;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>body { min-height: max(884px, 100dvh); }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_4px_20px_-4px_rgba(22,26,50,0.06)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 -ml-1 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="LifePath Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBkr5YetA98hwL4bOGuBo1AH0qn7tH5pFRl3g-qX3KXEKb4ji0u_3_sMgQBqYb-d2wi5xWKBGsSbWXBCp3o3EeHRxMK53brh4x6Ka04zRkfYbWoidSmsw--RdgM7vpydwU6Q2AV1AW8-ATZyW880jcG6EXOADkT5XQgTqS-XGTYgO8WXk8K1LCHiCV3TFPt5oRtRXVAOIt_aNby2J259wGCrLuCnbb7V3jNJXeT8SUq_dhN" data-stitch-original-src="b9c5d687e8338dbd===../../assets/04ed83d0e67d9704b94da83f5c43000c139813d15be8396f9422302a980d628e.jpg"><h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate max-w-[200px]">Interactive Chapter Book / Scrapbook Detail View</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Page options" class="w-11 h-11 flex items-center justify-center rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">more_vert</span></button><a aria-label="Profile" class="w-11 h-11 p-0.5 flex items-center justify-center rounded-full hover:scale-105 transition-transform" href="#" onclick="window.location.hash=&#39;#traveler-profile-and-memory-vault&#39;"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrAmezG1txDY37qVZrPjZnzqGX_Ta37ubDYPHfccH7fO9s9BYtYcqR6N8x13exikr8ZWgfrYc0X0B2KVG9kUadDcX0p8mafcf8cl6z1QfnzHFNCUFMDwNieFTD60woW3senFMxZ3Jnjx982xtSF4RZhfsdpYoZHxhLvcbTx9jMVnGmTfUqLpFUA6fKcNkv1ALa5E-mN14LSO5MuGaHG9dqQ1xwqLyAXUTN_ytoICj9GqnIl2" data-stitch-original-src="eab8e99588c67f49===../../assets/eb3c106eed4382ccd93c6cea80c86eb958412a7c0d608f825023be76ccac939f.jpg"></a></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-10 space-y-5 px-margin">
+<!-- Chapter Header Badge & Metadata Strip -->
+<section class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm shadow-sm">
+<span class="material-symbols-outlined text-[14px]">auto_stories</span>
+        CHAPTER 04 • AUTUMN JAPAN ODYSSEY
+      </span>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="text-xs">🍁</span>
+<span>18°C Sunny</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight">
+        Kyoto: Bamboo Grove &amp; Lantern Night
+      </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-primary">calendar_month</span>
+        Oct 14–18, 2024 • 5 Days of Wandering
+      </p>
+</div>
+</section>
+<!-- Key Milestone Metadata Capsule -->
+<section class="grid grid-cols-3 gap-2 p-3 rounded-lg bg-surface-container-low shadow-sm">
+<div class="flex flex-col items-center text-center p-2 rounded-DEFAULT bg-surface-container-lowest">
+<span class="material-symbols-outlined text-primary text-[20px]">pin_drop</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Location</span>
+<span class="font-label-md text-label-md text-on-surface truncate w-full">Sagano, Kyoto</span>
+</div>
+<div class="flex flex-col items-center text-center p-2 rounded-DEFAULT bg-surface-container-lowest">
+<span class="material-symbols-outlined text-secondary text-[20px]">group</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Companions</span>
+<span class="font-label-md text-label-md text-on-surface truncate w-full">Maya &amp; Kenji</span>
+</div>
+<div class="flex flex-col items-center text-center p-2 rounded-DEFAULT bg-surface-container-lowest">
+<span class="material-symbols-outlined text-tertiary text-[20px]">footprint</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Logged</span>
+<span class="font-label-md text-label-md text-on-surface">18,420 steps</span>
+</div>
+</section>
+<!-- Interactive Map Location Teaser -->
+<section class="relative w-full h-36 rounded-lg overflow-hidden shadow-md">
+<div class="w-full h-full bg-cover bg-center" data-location="Arashiyama Bamboo Grove, Sagano, Kyoto, Japan" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrAUU47LUNYSiDACYcZsA1CTu0BK7l09mFfsSlLz3Xtp0LDYmHfskCPOQTWkrJu87Tm7iDCYdFykl5I81x_at9YuSFORE-t9EROdKeb70nNo2AwLuwLJ3NuSb_RSVW8wCjoe7npI6mhS6zhAWCbDsU49Yct7qYMYUdY7DCJcEpQ7e0l64HvUZsGFwtNwm_jiANDD9buGQO0wgKGyf3y3EQQStbLr4831gVjP1seBaSdsN2y5Jg&#39;)" data-stitch-original-style="04a664e012517ee8===../../assets/8493aeef855140c1c214f6e9fc73bbe44a4927cc0a9dea90df88e5ce4ea5c27e.png"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent flex items-end p-3 justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-surface text-[18px]">explore</span>
+<span class="font-label-md text-label-md text-inverse-on-surface">Sagano Scenic Railway Path</span>
+</div>
+<button class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-sm text-label-sm shadow hover:scale-105 transition-transform flex items-center gap-1">
+<span>View Trail</span>
+<span class="material-symbols-outlined text-[14px]">north_east</span>
+</button>
+</div>
+</section>
+<!-- Scrapbook Polaroid Section -->
+<section class="flex flex-col space-y-4">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">photo_library</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Scrapbook Keepsakes</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 memories pinned</span>
+</div>
+<!-- Polaroid 1: Arashiyama Morning Mist -->
+<div class="relative group pt-3">
+<!-- Simulated Decorative Washi Tape -->
+<div class="absolute -top-1 left-1/2 -translate-x-1/2 z-10 w-28 h-6 bg-secondary-fixed-dim/75 rounded-sm shadow-sm rotate-1 flex items-center justify-center pointer-events-none">
+<div class="w-full h-full opacity-40 bg-[repeating-linear-gradient(45deg,#fff,#fff_4px,transparent_4px,transparent_8px)]"></div>
+</div>
+<div class="p-3.5 pb-4 bg-surface-container-lowest rounded-lg shadow-md transition-transform duration-300">
+<div class="overflow-hidden rounded-md aspect-[4/3] relative">
+<img class="w-full h-full object-cover" data-alt="Sunlight filtering softly through towering dense green bamboo stalk forest in Arashiyama Kyoto early morning mist with golden atmospheric haze and ethereal tranquil serene shadows" src="https://lh3.googleusercontent.com/aida/ALJJyrCFVnISPS40wa6cuQ40vtEPDfAsd2omSeva7em1Smyk89yRSFogNGgDif56O-rmDZsMw-XNnT0SoAOJwCRzh_qIqIFjPq8GD-_lzx5nsb0X_h30T8VRMl2fulMtnLiUKJrWnjwPqY8J20gTpJeZD3zJ37egrwUXFsQt5c8HTl6MAhEgRgdMTYMQ-WpxdcophKzJecx2w9O9LiQnpRg3W9qvrlkvNk8z44-5xodBapMceKmt" data-stitch-original-src="2127fbc20646a9f9===../../assets/00f8bca13af783be199a5a2ceb338639767a42644ad5efadc44aa350ac31b9f0.jpg">
+<div class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-inverse-surface/75 text-inverse-on-surface backdrop-blur-md font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-primary-container">favorite</span>
+<span>Highlight</span>
+</div>
+</div>
+<div class="pt-3 px-1">
+<div class="flex items-baseline justify-between">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Arashiyama Morning Mist</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant">06:45 AM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 italic">
+            &#34;Silent bamboo rustle as the dew vanished into the autumn morning sun.&#34;
+          </p>
+<div class="flex items-center gap-2 mt-3 pt-2">
+<button class="flex items-center gap-1 text-primary font-label-sm text-label-sm hover:opacity-80">
+<span class="material-symbols-outlined text-[16px]">mode_comment</span> 4 reflections
+            </button>
+<span class="text-on-surface-variant text-xs">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Nikon Zf • 35mm</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Polaroid 2: Gion Lantern Walk (Tilted Tactile Card) -->
+<div class="relative group pt-4">
+<!-- Simulated Washi Tape Accent Right -->
+<div class="absolute top-0 right-8 z-10 w-24 h-5 bg-tertiary-fixed/80 rounded-sm shadow-sm -rotate-6 pointer-events-none flex items-center justify-center">
+<div class="w-full h-full opacity-30 bg-[repeating-linear-gradient(-45deg,#005db8,#005db8_3px,transparent_3px,transparent_6px)]"></div>
+</div>
+<div class="p-3.5 pb-4 bg-surface-container-lowest rounded-lg shadow-md -rotate-1 hover:rotate-0 transition-transform duration-300">
+<div class="overflow-hidden rounded-md aspect-[4/3] relative">
+<img class="w-full h-full object-cover" data-alt="Traditional wooden tea houses lined with warm glowing red paper lanterns along cobbled street in Gion Kyoto at dusk dusk golden hour magical gentle reflection on stone pavement" src="https://lh3.googleusercontent.com/aida/ALJJyrAmRC-l7cMuIm49BOpzp4jun_tLN9bLum5x_6ekcvrtyjU0gu7ltlgD1JfjNXNDJZPp-hkte6g_nkJz8nv094gafbAesjI-8yKf30PvY031WZWrxwP33N0rNuSXhh_CFcuvDJqWbWZm1Cc8NJauDQ729sgcmH6ipfWqtirBrxCxQQz_isomMMx5w97Xr1tTbPPAgCR9qRzFYQj9r-6h4yDHNeLcDFmkOLO6IRmo8BKa8eXKpg" data-stitch-original-src="593c401d332d924f===../../assets/a4720e6dc8fc592fd16baae53e8263de222d4b125499d81ed7b72ec4e5ef5c0d.jpg">
+<div class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container shadow-md font-label-sm text-label-sm flex items-center gap-1">
+<span>🏮</span>
+<span>Geisha District</span>
+</div>
+</div>
+<div class="pt-3 px-1">
+<div class="flex items-baseline justify-between">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Gion Lantern Walk</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant">07:20 PM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 italic">
+            &#34;Warm glowing paper lanterns reflecting off rain-kissed cobblestones.&#34;
+          </p>
+<div class="flex items-center justify-between mt-3 pt-2">
+<div class="flex items-center gap-1.5">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Evening Walk Trail</span>
+</div>
+<button class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">bookmark_add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Handwritten Reflection & Mood Capsule -->
+<section class="relative p-5 rounded-lg bg-surface-container-low shadow-sm overflow-hidden">
+<div class="absolute -right-4 -bottom-4 w-28 h-28 rounded-full bg-secondary-fixed/40 blur-2xl pointer-events-none"></div>
+<div class="absolute -left-4 -top-4 w-24 h-24 rounded-full bg-primary-fixed/40 blur-xl pointer-events-none"></div>
+<div class="relative flex flex-col space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+<span>JOURNAL REFLECTION</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Day 3 Night</span>
+</div>
+<blockquote class="font-headline-sm text-headline-sm text-on-surface leading-snug tracking-tight">
+        &#34;There is a silence in early morning Arashiyama that feels like pausing the whole world.&#34;
+      </blockquote>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        The rain started just past noon outside Tenryu-ji. We shared roasted green tea soft serve under the awning, watching the pond ripples erase the grey clouds one by one.
+      </p>
+<div class="pt-2 flex flex-wrap gap-1.5 items-center">
+<span class="px-3 py-1 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm">
+          Peaceful 🍃
+        </span>
+<span class="px-3 py-1 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm">
+          Nostalgic ✨
+        </span>
+<span class="px-3 py-1 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm">
+          Inspired 🎨
+        </span>
+</div>
+</div>
+</section>
+<!-- Tactile Audio Memory Widget -->
+<section class="p-4 rounded-lg bg-surface-container-lowest shadow-md flex flex-col space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[18px]">graphic_eq</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">Ambient Temple Chime &amp; Rain</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Recorded at Tenryu-ji Garden</span>
+</div>
+</div>
+<button class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface hover:bg-surface-container-high transition-colors" id="playback-speed-btn">
+        1.0x
+      </button>
+</div>
+<!-- Playback Control & Waveform -->
+<div class="flex items-center gap-3 pt-1">
+<button class="w-12 h-12 flex-shrink-0 rounded-full bg-primary text-on-primary flex items-center justify-center shadow hover:scale-105 active:scale-95 transition-all" id="audio-play-trigger">
+<span class="material-symbols-outlined text-[24px]" id="play-icon">play_arrow</span>
+</button>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span id="audio-timer">0:14</span>
+<span>0:42</span>
+</div>
+<!-- Interactive Scrubbing Bar (Waveform visualization) -->
+<div class="relative w-full h-8 flex items-center gap-1 cursor-pointer py-1 px-1 rounded-DEFAULT bg-surface-container-low" id="waveform-bar">
+<div class="w-1 h-3 rounded-full bg-primary"></div>
+<div class="w-1 h-5 rounded-full bg-primary"></div>
+<div class="w-1 h-7 rounded-full bg-primary"></div>
+<div class="w-1 h-4 rounded-full bg-primary"></div>
+<div class="w-1 h-6 rounded-full bg-primary"></div>
+<div class="w-1 h-3 rounded-full bg-primary"></div>
+<div class="w-1 h-5 rounded-full bg-primary"></div>
+<div class="w-1 h-7 rounded-full bg-primary"></div>
+<div class="w-1 h-4 rounded-full bg-primary/40"></div>
+<div class="w-1 h-6 rounded-full bg-primary/40"></div>
+<div class="w-1 h-3 rounded-full bg-primary/40"></div>
+<div class="w-1 h-5 rounded-full bg-primary/40"></div>
+<div class="w-1 h-7 rounded-full bg-primary/40"></div>
+<div class="w-1 h-4 rounded-full bg-primary/40"></div>
+<div class="w-1 h-2 rounded-full bg-primary/40"></div>
+<div class="w-1 h-5 rounded-full bg-primary/40"></div>
+<div class="w-1 h-6 rounded-full bg-primary/40"></div>
+<div class="w-1 h-4 rounded-full bg-primary/40"></div>
+<div class="w-1 h-2 rounded-full bg-primary/40"></div>
+<div class="w-1 h-3 rounded-full bg-primary/40"></div>
+</div>
+</div>
+</div>
+<!-- Transcription Preview -->
+<div class="p-2.5 rounded-DEFAULT bg-surface-container-low flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant mt-0.5">subtitles</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">
+        &#34;The bells began right as the drizzle touched the moss garden...&#34;
+      </p>
+</div>
+</section>
+<!-- Interactive Scrapbook Action Hub -->
+<section class="flex flex-col gap-2 pt-2">
+<div class="grid grid-cols-2 gap-2">
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-secondary text-on-secondary font-label-lg text-label-lg shadow-sm active:scale-95 transition-all" id="add-sticker-btn">
+<span>Add Note / Sticker</span>
+<span>🎨</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg shadow-sm active:scale-95 transition-all" id="share-chapter-btn">
+<span>Share Chapter</span>
+<span>🚀</span>
+</button>
+</div>
+<!-- Chapter Pagination Navigation -->
+<div class="flex items-center justify-between p-2 rounded-full bg-surface-container shadow-inner mt-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span class="truncate max-w-[100px]">Nara Deer Park</span>
+</button>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Ch. 4 of 9</span>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow hover:bg-surface-bright transition-colors">
+<span class="truncate max-w-[100px]">Tokyo Ramen</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Interactive Sticker Floating Feedback Toast (Hidden by default) -->
+<div class="opacity-0 pointer-events-none transition-opacity duration-300 fixed bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-inverse-surface text-inverse-on-surface shadow-xl flex items-center gap-2 z-50" id="delight-toast">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">verified</span>
+<span class="font-label-sm text-label-sm" id="toast-message">Memory pinned to scrapbook!</span>
+</div>
+</div>
+<script>
+  (function initScrapbookDetails() {
+    const playTrigger = document.getElementById('audio-play-trigger');
+    const playIcon = document.getElementById('play-icon');
+    const timer = document.getElementById('audio-timer');
+    const speedBtn = document.getElementById('playback-speed-btn');
+    const addStickerBtn = document.getElementById('add-sticker-btn');
+    const shareBtn = document.getElementById('share-chapter-btn');
+    const toast = document.getElementById('delight-toast');
+    const toastMsg = document.getElementById('toast-message');
+
+    let isPlaying = false;
+    let playInterval;
+    let seconds = 14;
+    const speeds = ['1.0x', '1.25x', '1.5x'];
+    let speedIdx = 0;
+
+    function showToast(text) {
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = text;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2200);
+    }
+
+    if (playTrigger && playIcon && timer) {
+      playTrigger.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+          playIcon.textContent = 'pause';
+          playInterval = setInterval(() => {
+            if (seconds < 42) {
+              seconds++;
+              timer.textContent = '0:' + (seconds < 10 ? '0' : '') + seconds;
+            } else {
+              seconds = 0;
+              isPlaying = false;
+              playIcon.textContent = 'play_arrow';
+              clearInterval(playInterval);
+            }
+          }, 1000);
+        } else {
+          playIcon.textContent = 'play_arrow';
+          clearInterval(playInterval);
+        }
+      });
+    }
+
+    if (speedBtn) {
+      speedBtn.addEventListener('click', () => {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        speedBtn.textContent = speeds[speedIdx];
+        showToast('Playback speed ' + speeds[speedIdx]);
+      });
+    }
+
+    if (addStickerBtn) {
+      addStickerBtn.addEventListener('click', () => {
+        showToast('Sticker palette opened 🍁⛩️🍵');
+      });
+    }
+
+    if (shareBtn) {
+      shareBtn.addEventListener('click', () => {
+        showToast('Chapter link copied to clipboard! 🚀');
+      });
+    }
+  })();
+</script></main></body></html>

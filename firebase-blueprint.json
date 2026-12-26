@@ -1,0 +1,370 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private traveler profile, preferences, and vault settings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "tierLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "autoSync": {
+          "type": "boolean"
+        },
+        "renderQuality": {
+          "type": "string",
+          "enum": ["High", "Balanced", "Saver"]
+        },
+        "lowPowerGps": {
+          "type": "boolean"
+        },
+        "storeHighResLocally": {
+          "type": "boolean"
+        },
+        "backgroundBreadcrumbs": {
+          "type": "boolean"
+        },
+        "interests": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "handle", "email", "autoSync", "renderQuality", "createdAt", "updatedAt"]
+    },
+    "LifeChapter": {
+      "title": "Life Chapter",
+      "description": "A mapped travel or life milestone chapter with keepsake photos and audio note.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "shortLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 28
+        },
+        "coordinates": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "mapX": {
+          "type": "number"
+        },
+        "mapY": {
+          "type": "number"
+        },
+        "year": {
+          "type": "number"
+        },
+        "dateLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "durationLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "seasonLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "category": {
+          "type": "string",
+          "enum": ["solo", "milestone", "friends", "relocation", "sabbatical", "vacation"]
+        },
+        "categoryLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "trailStyle": {
+          "type": "string",
+          "enum": ["flight", "road", "train", "stardust"]
+        },
+        "transitionEffect": {
+          "type": "string",
+          "enum": ["split", "flip", "warp", "cloud", "film"]
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "journalQuote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "journalBody": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "weatherLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "companions": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "stepsCount": {
+          "type": "number"
+        },
+        "audioTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "audioDuration": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "audioTranscript": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "audioUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "travelers": {
+          "type": "array"
+        },
+        "routeLegs": {
+          "type": "array"
+        },
+        "expenses": {
+          "type": "array"
+        },
+        "budget": {
+          "type": "number"
+        },
+        "baseCurrency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "JPY", "INR", "BDT", "CAD", "AUD"]
+        },
+        "moodTags": {
+          "type": "array"
+        },
+        "photos": {
+          "type": "array"
+        },
+        "isFavorite": {
+          "type": "boolean"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "orderIndex": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "location", "shortLabel", "year", "dateLabel", "category", "trailStyle", "transitionEffect", "isFavorite", "isPublic", "orderIndex", "createdAt", "updatedAt"]
+    },
+    "SharedTrail": {
+      "title": "Shared Trail",
+      "description": "Public shareable web companion metadata and privacy toggles.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dateRange": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "isPublicViewerEnabled": {
+          "type": "boolean"
+        },
+        "allowGuestWishes": {
+          "type": "boolean"
+        },
+        "allowDownloads": {
+          "type": "boolean"
+        },
+        "likesCount": {
+          "type": "number"
+        },
+        "wishesCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "slug", "title", "isPublicViewerEnabled", "allowGuestWishes", "allowDownloads", "likesCount", "wishesCount", "createdAt", "updatedAt"]
+    },
+    "GuestWish": {
+      "title": "Guest Wish",
+      "description": "A heartfelt stamp or note dropped on a shared trail guestbook.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authorInitials": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["authorId", "authorName", "authorInitials", "message", "createdAt"]
+    },
+    "SyncQueueItem": {
+      "title": "Sync Queue Item",
+      "description": "An offline-captured trail item waiting to synchronize.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["photo", "audio", "pin"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "encrypted", "ready", "synced"]
+        },
+        "timeLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "detail", "kind", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private traveler profile and preferences."
+    },
+    "/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/LifeChapter" },
+      "description": "User life chapters and travel memories."
+    },
+    "/sharedTrails/{trailId}": {
+      "schema": { "$ref": "#/entities/SharedTrail" },
+      "description": "Shareable web viewer settings and counters."
+    },
+    "/sharedTrails/{trailId}/wishes/{wishId}": {
+      "schema": { "$ref": "#/entities/GuestWish" },
+      "description": "Guestbook wishes and stamps on a shared trail."
+    },
+    "/syncQueue/{itemId}": {
+      "schema": { "$ref": "#/entities/SyncQueueItem" },
+      "description": "Offline-mode travel sync queue items."
+    }
+  }
+}
